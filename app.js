@@ -722,13 +722,28 @@ async function start(){
 /* ---------- boot ---------- */
 (async function boot(){
   if(!window.EARN_CONFIG || !EARN_CONFIG.url || EARN_CONFIG.url.indexOf("PASTE") === 0){
+    $("login").classList.remove("checking");
     $("lgMsg").style.color = "var(--crit)";
     $("lgMsg").textContent = "config.js is not filled in yet.";
     return;
   }
-  sb = window.supabase.createClient(EARN_CONFIG.url, EARN_CONFIG.key);
+  sb = window.supabase.createClient(EARN_CONFIG.url, EARN_CONFIG.key, {
+    auth: {
+      persistSession: true,        // keep the session in localStorage
+      autoRefreshToken: true,      // renew it quietly before it expires
+      detectSessionInUrl: false
+    }
+  });
   applyLang();
-  const {data:{session}} = await sb.auth.getSession();
-  if(session) await start();
+  try{
+    const {data:{session}} = await sb.auth.getSession();
+    if(session) await start();
+  }catch(e){ /* offline: fall through to the sign-in card */ }
+  $("login").classList.remove("checking");
+  // a refreshed token, or a sign-in in another tab, lands here too
+  sb.auth.onAuthStateChange((evt, session)=>{
+    if(session && $("app").hidden) start();
+    if(!session && !$("app").hidden) location.reload();
+  });
   if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
 })();

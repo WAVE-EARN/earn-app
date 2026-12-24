@@ -40,6 +40,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 
 /* ---------- login ---------- */
 #login{position:fixed;inset:0;background:var(--bg);display:grid;place-items:center;padding:22px;z-index:200}
+#login.checking .card{visibility:hidden}
 .card{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:26px;max-width:380px;width:100%}
 .mark{width:46px;height:46px;border-radius:12px;background:var(--accent);display:grid;place-items:center;margin-bottom:15px}
 .mark svg{width:27px;height:27px}
@@ -143,7 +144,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 <body>
 
 <!-- ================= LOGIN ================= -->
-<section id="login">
+<section id="login" class="checking">
   <div class="card">
     <div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 15c2.2 0 2.2-3 4.4-3s2.2 3 4.4 3 2.2-3 4.4-3 2.2 3 4.4 3"/><path d="m8 7 2.6 2.6L16 4.2"/></svg></div>
     <h1 id="lgT">EARN Deliverable Tracker</h1>

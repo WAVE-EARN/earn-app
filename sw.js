@@ -1,5 +1,5 @@
 /* Offline shell. Bump CACHE when you change any file below. */
-const CACHE = "earn-v1";
+const CACHE = "earn-v2";
 const SHELL = ["./", "./index.html", "./app.js", "./config.js",
                "./manifest.json", "./icon-192.png", "./icon-512.png"];
 
