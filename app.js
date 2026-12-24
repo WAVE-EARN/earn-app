@@ -8,7 +8,7 @@
 
    Developed by Toufique Hossain · EARN Central Team · WAVE Foundation
    ===================================================================== */
-const VERSION = "1.3";
+const VERSION = "1.4";
 
 /* ---------- WAVE's approved share, from the Inception Reports ---------- */
 const PKGS = [
@@ -787,7 +787,8 @@ async function start(){
     keepSession(session);
   }
   if(session) await start();
-  $("lgDiag").textContent = diag;
+  // show the diagnosis only when something actually went wrong
+  $("lgDiag").textContent = /failed|threw|error|BLOCKED/.test(diag) ? diag : "";
 
   $("login").classList.remove("checking");
   // a refreshed token, or a sign-in in another tab, lands here too
