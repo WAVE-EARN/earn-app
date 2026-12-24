@@ -1,6 +1,6 @@
 /* Offline shell. Bump CACHE when you change any file below. */
-const CACHE = "earn-v6";
-const SHELL = ["./", "./index.html", "./app.js?v=14", "./config.js?v=14",
+const CACHE = "earn-v7";
+const SHELL = ["./", "./index.html", "./app.js?v=15", "./config.js?v=15",
                "./manifest.json", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", e => {

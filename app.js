@@ -8,7 +8,7 @@
 
    Developed by Toufique Hossain · EARN Central Team · WAVE Foundation
    ===================================================================== */
-const VERSION = "1.4";
+const VERSION = "1.5";
 
 /* ---------- WAVE's approved share, from the Inception Reports ---------- */
 const PKGS = [
@@ -124,6 +124,7 @@ const S = {
   allH:"ছয়টি ডেলিভারেবল", allS:"পুরো চুক্তিকালের সূচি ও অর্জন।",
   edH:"সূচক হালনাগাদ", edS:"ডেলিভারেবল ও সূচক বেছে নিয়ে অর্জন লিখুন।",
   ed:{ms:"ডেলিভারেবল", ind:"সূচক", tgt:"লক্ষ্যমাত্রা", ach:"অর্জন", by:"হালনাগাদ করেছেন"},
+  demoBtn:"ডেমো", demoBar:"<b>ডেমো তথ্য — বাস্তব নয়।</b> ED ও ব্যবস্থাপনাকে অ্যাপের কাজ দেখানোর জন্য বানানো কাল্পনিক সংখ্যা। ডেটাবেসে কিছুই লেখা হয়নি, আসল তথ্যও বদলায়নি। সাধারণ অবস্থায় ফিরতে উপরে <b>ডেমো</b> বোতামটি আবার চাপুন।",
   yes:"সম্পন্ন", no:"হয়নি", outAsk:"প্রস্থান করবেন? পরে আবার ইমেইল ও পাসওয়ার্ড দিতে হবে।",
   /* employability */
   emCap:"এক বছর পরেও আয় করছেন",
@@ -181,6 +182,7 @@ const S = {
   allH:"The six deliverables", allS:"Schedule and achievement across the contract.",
   edH:"Update an indicator", edS:"Choose a deliverable and an indicator, then enter the achievement.",
   ed:{ms:"Deliverable", ind:"Indicator", tgt:"Target", ach:"Achieved", by:"Updated by"},
+  demoBtn:"Demo", demoBar:"<b>Illustrative data — not real.</b> Invented figures, to show management what the app does. Nothing has been written to the database and no real record has changed. Press <b>Demo</b> again to return to the live data.",
   yes:"Done", no:"Not done", outAsk:"Sign out? You will need your email and password again.",
   emCap:"Still earning at one year",
   emTxt:(e,t)=>`Of ${t} who completed training, <b>${e}</b> are still earning a year later.`,
@@ -229,6 +231,7 @@ let view = "ms";
 let sb = null, me = null, isMgmt = false;
 let progress = [], vltcs = [], cohorts = [], cases = [];
 let gateDraft = {};
+let demo = false;
 
 const T   = () => S[lang];
 const $   = id => document.getElementById(id);
@@ -244,6 +247,68 @@ const AUTHKEY = "earn-auth-copy";
 function keepSession(s){
   try{ s ? localStorage.setItem(AUTHKEY, JSON.stringify({a:s.access_token, r:s.refresh_token}))
          : localStorage.removeItem(AUTHKEY); }catch(e){}
+}
+
+/* ---------- illustrative data ----------
+   Built in memory only. Nothing here is ever written to the database,
+   and the banner says so on every screen. */
+function rnd(seed){ let x = seed; return () => (x = (x * 1103515245 + 12345) % 2147483648) / 2147483648; }
+
+function demoFill(){
+  const R = rnd(20261224);
+  const UP = { s14:["চুনারুঘাট","কুলাউড়া","কমলগঞ্জ","শ্রীমঙ্গল","বাহুবল"],
+               s93:["বেগমগঞ্জ","নোয়াখালী সদর","সেনবাগ","হাতিয়া","সুবর্ণচর","সোনাইমুড়ি"] };
+  const TRADE = [["Electrical house wiring",true],["Tailoring",false],["Mobile servicing",true],
+                 ["Beautification",false],["Motorcycle servicing",true],["Food processing",false]];
+
+  vltcs = []; cohorts = []; progress = []; cases = [];
+
+  PKGS.forEach(p => {
+    const n = Math.round(p.vltc * 0.38);          // about a third recorded so far
+    for(let i = 1; i <= n; i++){
+      const g = R();
+      vltcs.push({
+        code: (p.id === "s14" ? "S14-" : "C93-") + String(i).padStart(3,"0"),
+        package: p.id,
+        upazila: UP[p.id][i % UP[p.id].length],
+        union_name: "ইউনিয়ন " + (i % 13 + 1),
+        site: true, rent: g > 0.10, trainer: g > 0.40, trade: g > 0.52, equipment: g > 0.70,
+        updated_by: "মাঠ কর্মী", updated_at: "2026-12-" + String(5 + (i % 18)).padStart(2,"0")
+      });
+    }
+    // a few early batches, to show what the employability screen will carry
+    TRADE.forEach((t, j) => {
+      const tf = 14 + Math.round(R() * 14), tm = 6 + Math.round(R() * 12);
+      const pf = Math.round(tf * (0.55 + R() * 0.2)), pm = Math.round(tm * (0.6 + R() * 0.2));
+      cohorts.push({ package:p.id, upazila: UP[p.id][j % UP[p.id].length],
+        vltc_code:(p.id === "s14" ? "S14-" : "C93-") + String(j+1).padStart(3,"0"),
+        trade:t[0], non_stereo:t[1], batch:"ব্যাচ ১",
+        trained_f:tf, trained_m:tm, placed_f:pf, placed_m:pm,
+        earning12_f: Math.round(pf * (0.7 + R() * 0.2)),
+        earning12_m: Math.round(pm * (0.75 + R() * 0.2)) });
+    });
+    // deliverable 1 largely done, deliverable 2 under way
+    ["ben_id","trade_id","upz_plan"].forEach(k =>
+      progress.push({package:p.id, milestone:"d1", indicator:k, target:1, achieved:1, updated_by:"—"}));
+    progress.push({package:p.id, milestone:"d1", indicator:"distrib",   target:1, achieved:1, updated_by:"—"});
+    progress.push({package:p.id, milestone:"d1", indicator:"cg_formed", target:p.unions, achieved:Math.round(p.unions*0.82), updated_by:"—"});
+    progress.push({package:p.id, milestone:"d2", indicator:"vltc_setup", target:p.vltc,   achieved:Math.round(p.vltc*0.26), updated_by:"—"});
+    progress.push({package:p.id, milestone:"d2", indicator:"enrolled",   target:p.skills, achieved:Math.round(p.skills*0.21), updated_by:"—"});
+    progress.push({package:p.id, milestone:"d2", indicator:"seb_edt",    target:p.total,  achieved:Math.round(p.total*0.12),  updated_by:"—"});
+    progress.push({package:p.id, milestone:"d2", indicator:"cg_meeting", target:p.unions*6, achieved:Math.round(p.unions*1.6), updated_by:"—"});
+  });
+
+  const base = new Date("2026-12-01T09:00:00Z").getTime();
+  [["sh","high","hotline",8,"closed"], ["child","critical","focal",41,"referred"],
+   ["grievance","moderate","community",6,"actioned"], ["sea","critical","anonymous",null,"reported"],
+   ["other_gbv","moderate","written",19,"closed"]].forEach((c, i) => {
+    const rep = new Date(base + i * 86400000 * 4);
+    cases.push({ id:i+1, ref:"WAVE-SG-2026-" + String(i+1).padStart(3,"0"),
+      package: i % 2 ? "s93" : "s14", upazila:"—",
+      category:c[0], severity:c[1], channel:c[2], status:c[4],
+      reported_at: rep.toISOString(),
+      acknowledged_at: c[3] === null ? null : new Date(rep.getTime() + c[3]*36e5).toISOString() });
+  });
 }
 
 /* ---------- deliverable maths ---------- */
@@ -607,6 +672,7 @@ $("sgSave").addEventListener("click", async ()=>{
 
 /* ---------- data ---------- */
 async function load(){
+  if(demo){ demoFill(); render(); return; }
   const [pr, vl, co] = await Promise.all([
     sb.from("progress").select("*"),
     sb.from("vltc").select("*"),
@@ -650,6 +716,12 @@ function show(){
   render();
 }
 function render(){
+  const t = T();
+  $("demoBar").hidden = !demo;
+  $("demoBar").innerHTML = t.demoBar;
+  document.querySelectorAll(".entry").forEach(el => el.hidden = demo);
+  $("bDemo").classList.toggle("on", demo);
+  $("bDemo").textContent = t.demoBtn;
   if(view==="ms")  renderMs();
   if(view==="emp") renderEmp();
   if(view==="vl")  renderVl();
@@ -696,6 +768,7 @@ function applyLang(){
 /* ---------- auth ---------- */
 $("lgLang").addEventListener("click", ()=>{ lang = lang==="bn"?"en":"bn"; applyLang(); });
 $("bLang").addEventListener("click",  ()=>{ lang = lang==="bn"?"en":"bn"; applyLang(); });
+$("bDemo").addEventListener("click", async ()=>{ demo = !demo; await load(); });
 $("bOut").addEventListener("click", async ()=>{
   if(!confirm(T().outAsk)) return;
   keepSession(null);
