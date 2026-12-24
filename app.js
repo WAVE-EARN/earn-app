@@ -8,7 +8,7 @@
 
    Developed by Toufique Hossain · EARN Central Team · WAVE Foundation
    ===================================================================== */
-const VERSION = "1.0";
+const VERSION = "1.1";
 
 /* ---------- WAVE's approved share, from the Inception Reports ---------- */
 const PKGS = [
@@ -735,10 +735,24 @@ async function start(){
     }
   });
   applyLang();
+
+  // ---- visible diagnosis: why the sign-in card is showing ----
+  let diag = "v" + VERSION;
+  let keys = -1;
   try{
-    const {data:{session}} = await sb.auth.getSession();
-    if(session) await start();
-  }catch(e){ /* offline: fall through to the sign-in card */ }
+    localStorage.setItem("earn_probe", "1");
+    localStorage.removeItem("earn_probe");
+    keys = Object.keys(localStorage).filter(k => k.indexOf("sb-") === 0).length;
+    diag += " · storage ok · sb keys: " + keys;
+  }catch(e){ diag += " · STORAGE BLOCKED"; }
+  try{
+    const {data:{session}, error} = await sb.auth.getSession();
+    if(error)        diag += " · error: " + error.message;
+    else if(session) { diag += " · session found"; await start(); }
+    else             diag += " · no stored session";
+  }catch(e){ diag += " · threw: " + (e && e.message); }
+  $("lgDiag").textContent = diag;
+
   $("login").classList.remove("checking");
   // a refreshed token, or a sign-in in another tab, lands here too
   sb.auth.onAuthStateChange((evt, session)=>{
