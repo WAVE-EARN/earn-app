@@ -1,0 +1,18 @@
+{
+  "name": "EARN Deliverable Tracker — WAVE Foundation",
+  "short_name": "EARN Tracker",
+  "description": "Deliverable milestones, employability, VLTC readiness and safeguarding response for the EARN project.",
+  "lang": "bn",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f2f4f6",
+  "theme_color": "#1757ac",
+  "categories": ["productivity", "business"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
