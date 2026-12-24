@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EARN Deliverable Tracker — WAVE</title>
+<meta name="description" content="WAVE Foundation · EARN Project · deliverable milestones, employability, VLTC readiness and safeguarding response.">
+<meta name="theme-color" content="#1757ac">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@500;600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f2f4f6; --s1:#ffffff; --s2:#f7f8fa; --line:#dde2e8;
+  --ink:#191919; --dim:#666666;
+  --blue:#257de0; --orange:#f47230;
+  --good:#0aac23; --warn:#fbb315; --crit:#dc3c3d;
+  --accent:#1757ac;
+  --disp:"Anek Bangla","Hind Siliguri",system-ui,sans-serif;
+  --body:"Hind Siliguri",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){
+  --bg:#0e0e0e; --s1:#191919; --s2:#212121; --line:#333333;
+  --ink:#efefef; --dim:#9c9c9c;
+  --blue:#338ced; --orange:#e76624; --accent:#84b9f3;
+  color-scheme:dark;
+}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:var(--disp);margin:0;line-height:1.25;font-weight:600;text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---------- login ---------- */
+#login{position:fixed;inset:0;background:var(--bg);display:grid;place-items:center;padding:22px;z-index:200}
+#login.checking .card{visibility:hidden}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:26px;max-width:380px;width:100%}
+.mark{width:46px;height:46px;border-radius:12px;background:var(--accent);display:grid;place-items:center;margin-bottom:15px}
+.mark svg{width:27px;height:27px}
+.card h1{font-size:20px;margin-bottom:3px}
+.card .sub{color:var(--dim);font-size:13px;margin-bottom:19px}
+.f{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+.f label{font-size:12.5px;color:var(--dim);font-weight:500}
+.f input,.f select,.f textarea{border:1px solid var(--line);background:var(--s1);border-radius:8px;padding:10px 12px;width:100%}
+.btn{border:1px solid var(--line);background:var(--s2);border-radius:8px;padding:9px 15px;font-size:14px;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.pri{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600;width:100%;padding:11px}
+.pri:hover{opacity:.9;color:#fff}
+.msg{font-size:13px;margin-top:10px;min-height:19px}
+
+/* ---------- shell ---------- */
+#app[hidden]{display:none}
+.top{background:var(--s1);border-bottom:1px solid var(--line)}
+.topin{max-width:1100px;margin:0 auto;padding:11px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.logo{width:30px;height:30px;border-radius:8px;background:var(--accent);display:grid;place-items:center;flex:0 0 auto}
+.logo svg{width:18px;height:18px}
+.top h1{font-size:16.5px;flex:1 1 180px;min-width:0}
+.top h1 small{display:block;font-family:var(--body);font-weight:400;font-size:12px;color:var(--dim)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:var(--s2);padding:6px 12px;font-size:13px;cursor:pointer;color:var(--dim)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:#fff;font-weight:600}
+.tag{border:1px solid var(--line);background:var(--s2);border-radius:6px;padding:4px 9px;font-size:12px;color:var(--dim);cursor:pointer}
+.nav{background:var(--s1);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.navin{max-width:1100px;margin:0 auto;padding:0 10px;display:flex;gap:2px;overflow-x:auto}
+.navb{border:0;background:none;padding:11px 14px;font-size:14px;font-weight:500;color:var(--dim);cursor:pointer;border-bottom:2.5px solid transparent;white-space:nowrap}
+.navb[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px 56px}
+.panel{background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:17px;margin-top:15px}
+.panel h2{font-size:16px}
+.panel .sub{color:var(--dim);font-size:13px;margin:3px 0 14px}
+.view[hidden]{display:none}
+.bnav{display:none}
+
+/* ---------- pieces ---------- */
+.hero{display:grid;gap:15px;grid-template-columns:1fr}
+@media(min-width:720px){.hero{grid-template-columns:auto 1fr}}
+.hnum{font-family:var(--disp);font-size:clamp(36px,7vw,58px);font-weight:700;line-height:.95;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.hcap{font-size:11.5px;color:var(--dim);text-transform:uppercase;letter-spacing:.05em;font-weight:600;margin-top:5px}
+.htxt{font-family:var(--disp);font-size:clamp(15px,2vw,18px);font-weight:500;line-height:1.45}
+.htxt b{color:var(--crit)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:15px}
+.st{background:var(--s1);padding:11px 13px}
+.st .k{font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.05em;font-weight:600;line-height:1.3}
+.st .v{font-family:var(--disp);font-size:clamp(17px,4.4vw,22px);font-weight:600;margin-top:2px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rows{display:grid;gap:9px}
+.row{display:grid;grid-template-columns:1fr auto;gap:3px 10px;align-items:center;border:1px solid var(--line);border-radius:9px;padding:10px 12px;background:var(--s2)}
+.row .nm{font-size:13.5px;font-weight:500;line-height:1.35}
+.row .wt{font-size:11.5px;color:var(--dim);margin-top:1px}
+.row .rt{text-align:right}
+.row .pc{font-family:var(--disp);font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
+.row>.bar{grid-column:1/-1;margin-top:3px}
+.bar{height:6px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:5px}
+.bar span{display:block;height:100%;background:var(--blue)}
+.bar.full span{background:var(--good)}
+.bar.low span{background:var(--crit)}
+.chip{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:600;border:1px solid;white-space:nowrap}
+.c-g{color:var(--good);border-color:var(--good)}
+.c-w{color:var(--warn);border-color:var(--warn)}
+.c-c{color:var(--crit);border-color:var(--crit)}
+.c-m{color:var(--dim);border-color:var(--line)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin-top:11px}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:460px}
+th,td{text-align:left;padding:8px 11px;border-bottom:1px solid var(--line)}
+th{background:var(--s2);font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--dim);font-weight:600}
+tbody tr:last-child td{border-bottom:0}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:11px}
+.wide{grid-column:1/-1}
+.foot2{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:13px;padding-top:13px;border-top:1px solid var(--line)}
+.empty{color:var(--dim);font-size:13.5px;padding:18px;text-align:center;border:1px dashed var(--line);border-radius:10px}
+.gates{display:flex;gap:6px;flex-wrap:wrap}
+.gb{border:1px solid var(--line);background:var(--s2);border-radius:999px;padding:4px 11px;font-size:12.5px;cursor:pointer;color:var(--dim)}
+.gb.on{background:var(--good);border-color:var(--good);color:#fff;font-weight:600}
+.note{font-size:12px;color:var(--dim);line-height:1.5;margin-top:9px}
+.warnbox{border-left:4px solid var(--warn);background:var(--s2);padding:11px 13px;border-radius:0 8px 8px 0;font-size:12.5px;line-height:1.55;margin-bottom:13px}
+.foot{color:var(--dim);font-size:11.5px;margin-top:24px;padding-top:13px;border-top:1px solid var(--line);line-height:1.7}
+
+@media(max-width:759px){
+  .nav{display:none}
+  .wrap{padding:0 13px calc(84px + env(safe-area-inset-bottom))}
+  .bnav{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;
+    background:var(--s1);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+  .bnav button{border:0;background:none;padding:8px 2px 9px;display:flex;flex-direction:column;align-items:center;gap:3px;
+    font-size:10.5px;font-weight:600;color:var(--dim);cursor:pointer;line-height:1.2}
+  .bnav button svg{width:21px;height:21px}
+  .bnav button[aria-selected="true"]{color:var(--accent)}
+  .topin{padding:10px 13px;flex-wrap:wrap}
+  .top h1{font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .top h1 small{display:none}
+  .seg{flex:1 1 100%;display:flex}.seg button{flex:1;padding:7px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stats .st:last-child:nth-child(odd){grid-column:span 2}
+  .panel{padding:15px;border-radius:13px}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= LOGIN ================= -->
+<section id="login" class="checking">
+  <div class="card">
+    <div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 15c2.2 0 2.2-3 4.4-3s2.2 3 4.4 3 2.2-3 4.4-3 2.2 3 4.4 3"/><path d="m8 7 2.6 2.6L16 4.2"/></svg></div>
+    <h1 id="lgT">EARN Deliverable Tracker</h1>
+    <div class="sub" id="lgS">WAVE Foundation</div>
+    <form id="lgForm" autocomplete="on">
+      <div class="f"><label for="lgEmail" id="lgEL">Email</label><input id="lgEmail" type="email" required autocomplete="username"></div>
+      <div class="f"><label for="lgPass" id="lgPL">Password</label><input id="lgPass" type="password" required autocomplete="current-password"></div>
+      <button class="btn pri" type="submit" id="lgBtn">Sign in</button>
+    </form>
+    <div class="msg" id="lgMsg"></div>
+    <div style="margin-top:14px;text-align:center"><button class="tag" id="lgLang" type="button">English</button></div>
+    <div id="lgDiag" style="margin-top:12px;font-size:11px;color:var(--dim);text-align:center;word-break:break-word"></div>
+  </div>
+</section>
+
+<!-- ================= APP ================= -->
+<div id="app" hidden>
+<header class="top"><div class="topin">
+  <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 15c2.2 0 2.2-3 4.4-3s2.2 3 4.4 3 2.2-3 4.4-3 2.2 3 4.4 3"/><path d="m8 7 2.6 2.6L16 4.2"/></svg></span>
+  <h1 id="hT">EARN Deliverable Tracker<small id="hS">—</small></h1>
+  <span class="seg" id="pkgSeg"></span>
+  <button class="tag" id="bLang" type="button">English</button>
+  <button class="tag" id="bOut" type="button">↪</button>
+</div></header>
+
+<nav class="nav"><div class="navin" role="tablist" id="nav"></div></nav>
+
+<main class="wrap">
+  <!-- ---- MILESTONES ---- -->
+  <section class="view" id="v-ms" role="tabpanel">
+    <div class="panel">
+      <div class="hero">
+        <div><div class="hnum" id="msNum">—</div><div class="hcap" id="msCap">—</div></div>
+        <div class="htxt" id="msTxt">—</div>
+      </div>
+      <div class="stats" id="msStats"></div>
+    </div>
+    <div class="panel">
+      <h2 id="t_indH">—</h2><div class="sub" id="t_indS">—</div>
+      <div class="rows" id="msRows"></div>
+      <div class="note" id="msNote"></div>
+    </div>
+    <div class="panel">
+      <h2 id="t_allH">—</h2><div class="sub" id="t_allS">—</div>
+      <div id="msAll"></div>
+    </div>
+    <div class="panel" id="msEdit">
+      <h2 id="t_edH">—</h2><div class="sub" id="t_edS">—</div>
+      <div class="grid">
+        <div class="f"><label for="ed_ms" id="l_edMs">—</label><select id="ed_ms"></select></div>
+        <div class="f"><label for="ed_ind" id="l_edInd">—</label><select id="ed_ind"></select></div>
+        <div class="f"><label for="ed_tgt" id="l_edTgt">—</label><input id="ed_tgt" type="number" min="0" step="1"></div>
+        <div class="f"><label for="ed_ach" id="l_edAch">—</label><input id="ed_ach" type="number" min="0" step="1"></div>
+        <div class="f"><label for="ed_by" id="l_edBy">—</label><input id="ed_by" type="text"></div>
+      </div>
+      <div class="foot2"><button class="btn pri" id="edSave" type="button" style="width:auto">—</button><span class="msg" id="edMsg"></span></div>
+    </div>
+  </section>
+
+  <!-- ---- EMPLOYABILITY ---- -->
+  <section class="view" id="v-emp" role="tabpanel" hidden>
+    <div class="panel">
+      <div class="hero">
+        <div><div class="hnum" id="emNum">—</div><div class="hcap" id="emCap">—</div></div>
+        <div class="htxt" id="emTxt">—</div>
+      </div>
+      <div class="stats" id="emStats"></div>
+    </div>
+    <div class="panel">
+      <h2 id="t_funH">—</h2><div class="sub" id="t_funS">—</div>
+      <div class="rows" id="emFun"></div>
+    </div>
+    <div class="panel">
+      <h2 id="t_nsH">—</h2><div class="sub" id="t_nsS">—</div>
+      <div id="emNS"></div>
+    </div>
+    <div class="panel">
+      <h2 id="t_cohH">—</h2><div class="sub" id="t_cohS">—</div>
+      <div class="grid">
+        <div class="f"><label for="co_up" id="l_coUp">—</label><input id="co_up" type="text"></div>
+        <div class="f"><label for="co_code" id="l_coCode">—</label><input id="co_code" type="text" placeholder="S147"></div>
+        <div class="f"><label for="co_trade" id="l_coTrade">—</label><input id="co_trade" type="text"></div>
+        <div class="f"><label for="co_batch" id="l_coBatch">—</label><input id="co_batch" type="text" placeholder="Batch 1"></div>
+        <div class="f"><label id="l_coNS">—</label><label style="display:flex;gap:7px;align-items:center;font-size:13.5px;color:var(--ink)"><input id="co_ns" type="checkbox" style="width:auto"><span id="l_coNS2">—</span></label></div>
+        <div class="f"><label for="co_end" id="l_coEnd">—</label><input id="co_end" type="date"></div>
+        <div class="f"><label for="co_tf" id="l_coTF">—</label><input id="co_tf" type="number" min="0" step="1"></div>
+        <div class="f"><label for="co_tm" id="l_coTM">—</label><input id="co_tm" type="number" min="0" step="1"></div>
+        <div class="f"><label for="co_pf" id="l_coPF">—</label><input id="co_pf" type="number" min="0" step="1"></div>
+        <div class="f"><label for="co_pm" id="l_coPM">—</label><input id="co_pm" type="number" min="0" step="1"></div>
+        <div class="f"><label for="co_ef" id="l_coEF">—</label><input id="co_ef" type="number" min="0" step="1"></div>
+        <div class="f"><label for="co_em" id="l_coEM">—</label><input id="co_em" type="number" min="0" step="1"></div>
+        <div class="f"><label for="co_by" id="l_coBy">—</label><input id="co_by" type="text"></div>
+      </div>
+      <div class="foot2"><button class="btn pri" id="coSave" type="button" style="width:auto">—</button><span class="msg" id="coMsg"></span></div>
+    </div>
+  </section>
+
+  <!-- ---- VLTC ---- -->
+  <section class="view" id="v-vl" role="tabpanel" hidden>
+    <div class="panel">
+      <div class="hero">
+        <div><div class="hnum" id="vlNum">—</div><div class="hcap" id="vlCap">—</div></div>
+        <div class="htxt" id="vlTxt">—</div>
+      </div>
+      <div class="stats" id="vlStats"></div>
+    </div>
+    <div class="panel">
+      <h2 id="t_ladH">—</h2><div class="sub" id="t_ladS">—</div>
+      <div class="rows" id="vlLad"></div>
+    </div>
+    <div class="panel">
+      <h2 id="t_vaH">—</h2><div class="sub" id="t_vaS">—</div>
+      <div class="grid">
+        <div class="f"><label for="vl_code" id="l_vlCode">—</label><input id="vl_code" type="text" placeholder="S147"></div>
+        <div class="f"><label for="vl_up" id="l_vlUp">—</label><input id="vl_up" type="text"></div>
+        <div class="f"><label for="vl_un" id="l_vlUn">—</label><input id="vl_un" type="text"></div>
+        <div class="f"><label for="vl_by" id="l_vlBy">—</label><input id="vl_by" type="text"></div>
+        <div class="f wide"><label id="l_vlG">—</label><div class="gates" id="vlGates"></div></div>
+      </div>
+      <div class="foot2"><button class="btn pri" id="vlSave" type="button" style="width:auto">—</button><span class="msg" id="vlMsg"></span></div>
+    </div>
+    <div class="panel">
+      <h2 id="t_vlistH">—</h2><div class="sub" id="t_vlistS">—</div>
+      <div id="vlList"></div>
+    </div>
+  </section>
+
+  <!-- ---- SAFEGUARDING ---- -->
+  <section class="view" id="v-sg" role="tabpanel" hidden>
+    <div class="panel">
+      <div class="warnbox" id="sgWarn"></div>
+      <div class="hero">
+        <div><div class="hnum" id="sgNum">—</div><div class="hcap" id="sgCap">—</div></div>
+        <div class="htxt" id="sgTxt">—</div>
+      </div>
+      <div class="stats" id="sgStats"></div>
+    </div>
+    <div class="panel">
+      <h2 id="t_sgaH">—</h2><div class="sub" id="t_sgaS">—</div>
+      <div class="grid">
+        <div class="f"><label for="sg_cat" id="l_sgCat">—</label><select id="sg_cat"></select></div>
+        <div class="f"><label for="sg_sev" id="l_sgSev">—</label><select id="sg_sev"></select></div>
+        <div class="f"><label for="sg_ch" id="l_sgCh">—</label><select id="sg_ch"></select></div>
+        <div class="f"><label for="sg_up" id="l_sgUp">—</label><input id="sg_up" type="text"></div>
+        <div class="f"><label for="sg_rep" id="l_sgRep">—</label><input id="sg_rep" type="datetime-local"></div>
+        <div class="f"><label for="sg_ack" id="l_sgAck">—</label><input id="sg_ack" type="datetime-local"></div>
+        <div class="f"><label for="sg_st" id="l_sgSt">—</label><select id="sg_st"></select></div>
+        <div class="f"><label for="sg_foc" id="l_sgFoc">—</label><input id="sg_foc" type="text"></div>
+        <div class="f wide"><label for="sg_note" id="l_sgNote">—</label><input id="sg_note" type="text"></div>
+      </div>
+      <div class="foot2"><button class="btn pri" id="sgSave" type="button" style="width:auto">—</button><span class="msg" id="sgMsg"></span></div>
+    </div>
+    <div class="panel">
+      <h2 id="t_sglH">—</h2><div class="sub" id="t_sglS">—</div>
+      <div id="sgList"></div>
+    </div>
+  </section>
+
+  <p class="foot" id="foot"></p>
+</main>
+
+<nav class="bnav" id="bnav" role="tablist"></nav>
+</div>
+
+<script src="config.js?v=12"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="app.js?v=12"></script>
+</body>
+</html>
