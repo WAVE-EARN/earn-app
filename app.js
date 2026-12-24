@@ -8,7 +8,7 @@
 
    Developed by Toufique Hossain · EARN Central Team · WAVE Foundation
    ===================================================================== */
-const VERSION = "1.2";
+const VERSION = "1.3";
 
 /* ---------- WAVE's approved share, from the Inception Reports ---------- */
 const PKGS = [
@@ -124,7 +124,7 @@ const S = {
   allH:"ছয়টি ডেলিভারেবল", allS:"পুরো চুক্তিকালের সূচি ও অর্জন।",
   edH:"সূচক হালনাগাদ", edS:"ডেলিভারেবল ও সূচক বেছে নিয়ে অর্জন লিখুন।",
   ed:{ms:"ডেলিভারেবল", ind:"সূচক", tgt:"লক্ষ্যমাত্রা", ach:"অর্জন", by:"হালনাগাদ করেছেন"},
-  yes:"সম্পন্ন", no:"হয়নি",
+  yes:"সম্পন্ন", no:"হয়নি", outAsk:"প্রস্থান করবেন? পরে আবার ইমেইল ও পাসওয়ার্ড দিতে হবে।",
   /* employability */
   emCap:"এক বছর পরেও আয় করছেন",
   emTxt:(e,t)=>`প্রশিক্ষণ সম্পন্ন ${t} জনের মধ্যে <b>${e}</b> জন এক বছর পরেও আয় করছেন।`,
@@ -181,7 +181,7 @@ const S = {
   allH:"The six deliverables", allS:"Schedule and achievement across the contract.",
   edH:"Update an indicator", edS:"Choose a deliverable and an indicator, then enter the achievement.",
   ed:{ms:"Deliverable", ind:"Indicator", tgt:"Target", ach:"Achieved", by:"Updated by"},
-  yes:"Done", no:"Not done",
+  yes:"Done", no:"Not done", outAsk:"Sign out? You will need your email and password again.",
   emCap:"Still earning at one year",
   emTxt:(e,t)=>`Of ${t} who completed training, <b>${e}</b> are still earning a year later.`,
   emNone:"No batch recorded yet.",
@@ -240,6 +240,11 @@ const N   = n => Math.round(Number(n)||0).toLocaleString("en-US");
 const today = () => new Date().toISOString().slice(0,10);
 const daysTo = d => Math.round((new Date(d+"T00:00:00") - new Date(today()+"T00:00:00"))/864e5);
 const VIEWS = ["ms","emp","vl","sg"];
+const AUTHKEY = "earn-auth-copy";
+function keepSession(s){
+  try{ s ? localStorage.setItem(AUTHKEY, JSON.stringify({a:s.access_token, r:s.refresh_token}))
+         : localStorage.removeItem(AUTHKEY); }catch(e){}
+}
 
 /* ---------- deliverable maths ---------- */
 function rowFor(msId, k){
@@ -691,16 +696,22 @@ function applyLang(){
 /* ---------- auth ---------- */
 $("lgLang").addEventListener("click", ()=>{ lang = lang==="bn"?"en":"bn"; applyLang(); });
 $("bLang").addEventListener("click",  ()=>{ lang = lang==="bn"?"en":"bn"; applyLang(); });
-$("bOut").addEventListener("click", async ()=>{ await sb.auth.signOut(); location.reload(); });
+$("bOut").addEventListener("click", async ()=>{
+  if(!confirm(T().outAsk)) return;
+  keepSession(null);
+  await sb.auth.signOut();
+  location.reload();
+});
 
 $("lgForm").addEventListener("submit", async e=>{
   e.preventDefault();
   const t = T(), m = $("lgMsg");
   m.style.color = "var(--dim)"; m.textContent = t.signingin;
-  const {error} = await sb.auth.signInWithPassword({
+  const {data, error} = await sb.auth.signInWithPassword({
     email: $("lgEmail").value.trim(), password: $("lgPass").value
   });
   if(error){ say(m,false,t.badlogin); return; }
+  keepSession(data && data.session);
   m.textContent = "";
   await start();
 });
@@ -746,22 +757,44 @@ async function start(){
     localStorage.removeItem("earn_probe");
     keys = Object.keys(localStorage).length;
     diag += " · storage ok · keys: " + keys
-          + " · earn-auth: " + (localStorage.getItem("earn-auth") ? "yes" : "no")
+          + " · saved: " + (localStorage.getItem(AUTHKEY) ? "yes" : "no")
           + " [" + Object.keys(localStorage).join(",").slice(0, 90) + "]";
   }catch(e){ diag += " · STORAGE BLOCKED"; }
+  let session = null;
   try{
-    const {data:{session}, error} = await sb.auth.getSession();
-    if(error)        diag += " · error: " + error.message;
-    else if(session) { diag += " · session found"; await start(); }
-    else             diag += " · no stored session";
-  }catch(e){ diag += " · threw: " + (e && e.message); }
+    const r = await sb.auth.getSession();
+    session = r.data && r.data.session;
+    if(r.error) diag += " · getSession error: " + r.error.message;
+  }catch(e){ diag += " · getSession threw: " + (e && e.message); }
+
+  if(!session){                       // the library kept nothing — use our own copy
+    let raw = null;
+    try{ raw = localStorage.getItem(AUTHKEY); }catch(e){}
+    if(raw){
+      try{
+        const k = JSON.parse(raw);
+        const r = await sb.auth.setSession({ access_token:k.a, refresh_token:k.r });
+        session = r.data && r.data.session;
+        if(r.error) diag += " · restore failed: " + r.error.message;
+        else        diag += " · restored";
+        keepSession(session);
+      }catch(e){ diag += " · restore threw: " + (e && e.message); }
+    } else {
+      diag += " · nothing saved";
+    }
+  } else {
+    diag += " · session found";
+    keepSession(session);
+  }
+  if(session) await start();
   $("lgDiag").textContent = diag;
 
   $("login").classList.remove("checking");
   // a refreshed token, or a sign-in in another tab, lands here too
-  sb.auth.onAuthStateChange((evt, session)=>{
-    if(session && $("app").hidden) start();
-    if(!session && !$("app").hidden) location.reload();
+  if(typeof sb.auth.onAuthStateChange === "function") sb.auth.onAuthStateChange((evt, s2)=>{
+    if(s2) keepSession(s2);
+    if(evt === "SIGNED_OUT") keepSession(null);
+    if(s2 && $("app").hidden) start();
   });
   if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
 })();
