@@ -8,7 +8,7 @@
 
    Developed by Toufique Hossain · EARN Central Team · WAVE Foundation
    ===================================================================== */
-const VERSION = "1.1";
+const VERSION = "1.2";
 
 /* ---------- WAVE's approved share, from the Inception Reports ---------- */
 const PKGS = [
@@ -729,9 +729,11 @@ async function start(){
   }
   sb = window.supabase.createClient(EARN_CONFIG.url, EARN_CONFIG.key, {
     auth: {
-      persistSession: true,        // keep the session in localStorage
-      autoRefreshToken: true,      // renew it quietly before it expires
-      detectSessionInUrl: false
+      persistSession: true,          // keep the session in localStorage
+      autoRefreshToken: true,        // renew it quietly before it expires
+      detectSessionInUrl: false,
+      storage: window.localStorage,  // say it outright, no guessing
+      storageKey: "earn-auth"        // our own key, so we can check it
     }
   });
   applyLang();
@@ -742,8 +744,10 @@ async function start(){
   try{
     localStorage.setItem("earn_probe", "1");
     localStorage.removeItem("earn_probe");
-    keys = Object.keys(localStorage).filter(k => k.indexOf("sb-") === 0).length;
-    diag += " · storage ok · sb keys: " + keys;
+    keys = Object.keys(localStorage).length;
+    diag += " · storage ok · keys: " + keys
+          + " · earn-auth: " + (localStorage.getItem("earn-auth") ? "yes" : "no")
+          + " [" + Object.keys(localStorage).join(",").slice(0, 90) + "]";
   }catch(e){ diag += " · STORAGE BLOCKED"; }
   try{
     const {data:{session}, error} = await sb.auth.getSession();
