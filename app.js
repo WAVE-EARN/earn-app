@@ -116,6 +116,7 @@ const S = {
   demoOn:"ডেমো তথ্য", waitOk:"আপনার অ্যাকাউন্ট তৈরি হয়েছে। ব্যবস্থাপনা অনুমোদন দিলে ঢুকতে পারবেন।",
   noNet:"ইন্টারনেট সংযোগ নেই। সংযোগ এলে পাতাটি আবার খুলুন।",
   codeRule:"VLTC কোড S বা C দিয়ে শুরু হবে, যেমন S12 বা C45।",
+  vlNext:"সংরক্ষিত হয়েছে। এখন পরের VLTC-র কোড লিখুন।",
   coNeed:"VLTC কোড, Trade ও ব্যাচের নাম লাগবে। কোডটি নতুন হলে উপজেলাও লিখুন।",
   coOrder:"কাজে ঢোকা প্রশিক্ষিতের চেয়ে, বা আয় করা কাজে ঢোকার চেয়ে বেশি হতে পারে না।",
   coUpd:"এই ব্যাচ আগে থেকেই ছিল, তথ্য হালনাগাদ হয়েছে",
@@ -226,6 +227,7 @@ const S = {
   demoOn:"Demo data", waitOk:"Your account exists. You can enter once management approves it.",
   noNet:"No internet connection. Open the page again when you are connected.",
   codeRule:"A VLTC code starts with S or C, such as S12 or C45.",
+  vlNext:"Saved. Now write the next VLTC code.",
   coNeed:"VLTC code, trade and batch name are needed. For a new code, add the upazila too.",
   coOrder:"Placed cannot exceed trained, and earning cannot exceed placed.",
   coUpd:"This batch was already recorded; its figures were updated",
@@ -333,7 +335,7 @@ let pkg  = localStorage.getItem("earn_pkg")  || "s14";
 let view = "ms";
 let sb = null, me = null, isMgmt = false, isHelp = false;
 let progress = [], vltcs = [], cohorts = [], cases = [];
-let gateDraft = {};
+let gateDraft = {}, vlFor = "";
 let demo = false;
 
 const T   = () => S[lang];
@@ -848,14 +850,23 @@ $("vlSave").addEventListener("click", async ()=>{
       updated_at:new Date().toISOString()};
     GATES.forEach(g=> row[g.k] = !!gateDraft[g.k]);
     await upsert("vltc", row, "code");
-    await load(); say(m,true,t.saved);
+    // ready for the next centre: the form empties, only the name of whoever is entering stays
+    ["vl_code","vl_up","vl_un"].forEach(i => $(i).value = "");
+    gateDraft = {}; vlFor = "";
+    await load(); say(m, true, t.vlNext); $("vl_code").focus();
   }catch(e){ say(m,false,t.savefail); }
 });
 $("vl_code").addEventListener("change", ()=>{
   const code = vcode($("vl_code").value);
   const v = vltcs.find(x=>x.code===code);
-  if(v){ $("vl_up").value=v.upazila||""; $("vl_un").value=v.union_name||"";
-    $("vl_by").value=v.updated_by||""; gateDraft={}; GATES.forEach(g=>gateDraft[g.k]=!!v[g.k]); renderVl(); }
+  if(v){
+    $("vl_up").value = v.upazila || ""; $("vl_un").value = v.union_name || "";
+    $("vl_by").value = v.updated_by || "";
+    gateDraft = {}; GATES.forEach(g => gateDraft[g.k] = !!v[g.k]); vlFor = code; renderVl();
+  } else if(vlFor && vlFor !== code){
+    // another centre's details were on screen; they must not be saved under this code
+    $("vl_up").value = ""; $("vl_un").value = ""; gateDraft = {}; vlFor = ""; renderVl();
+  }
 });
 
 $("sgSave").addEventListener("click", async ()=>{
