@@ -16,7 +16,8 @@
   --bg:#f2f4f6; --s1:#ffffff; --s2:#f7f8fa; --line:#dde2e8;
   --ink:#191919; --dim:#666666;
   --blue:#257de0; --orange:#f47230;
-  --good:#0aac23; --warn:#fbb315; --crit:#dc3c3d;
+  --good:#0aac23; --warn:#fbb315; --serious:#f18a59; --crit:#dc3c3d;
+  --goodw:#e3f6e6; --warnw:#fdf1d8; --seriousw:#fdeae0; --critw:#fae0e0; --bluew:#e2eefb;
   --accent:#1757ac;
   --disp:"Anek Bangla","Hind Siliguri",system-ui,sans-serif;
   --body:"Hind Siliguri",system-ui,sans-serif;
@@ -26,6 +27,7 @@
   --bg:#0e0e0e; --s1:#191919; --s2:#212121; --line:#333333;
   --ink:#efefef; --dim:#9c9c9c;
   --blue:#338ced; --orange:#e76624; --accent:#84b9f3;
+  --goodw:#133318; --warnw:#3a2e10; --seriousw:#3a2318; --critw:#3a1b1c; --bluew:#15273d;
   color-scheme:dark;
 }}
 *{box-sizing:border-box}
@@ -72,8 +74,11 @@ button,input,select,textarea{font:inherit;color:inherit}
 .navb{border:0;background:none;padding:11px 14px;font-size:14px;font-weight:500;color:var(--dim);cursor:pointer;border-bottom:2.5px solid transparent;white-space:nowrap}
 .navb[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
 .wrap{max-width:1100px;margin:0 auto;padding:0 16px 56px}
-.panel{background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:17px;margin-top:15px}
-.panel h2{font-size:16px}
+.panel{background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:17px 18px;margin-top:15px;
+  box-shadow:0 1px 2px rgba(16,24,40,.04),0 1px 3px rgba(16,24,40,.06)}
+@media (prefers-color-scheme:dark){.panel{box-shadow:none}}
+.panel h2{font-size:16px;padding-left:11px;border-left:3px solid var(--accent);line-height:1.3}
+.panel .sub{padding-left:11px}
 .panel .sub{color:var(--dim);font-size:13px;margin:3px 0 14px}
 .view[hidden]{display:none}
 .bnav{display:none}
@@ -84,7 +89,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .hnum{font-family:var(--disp);font-size:clamp(36px,7vw,58px);font-weight:700;line-height:.95;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .hcap{font-size:11.5px;color:var(--dim);text-transform:uppercase;letter-spacing:.05em;font-weight:600;margin-top:5px}
 .htxt{font-family:var(--disp);font-size:clamp(15px,2vw,18px);font-weight:500;line-height:1.45}
-.htxt b{color:var(--crit)}
+.htxt b{font-weight:700}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:15px}
 .st{background:var(--s1);padding:11px 13px}
 .st .k{font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.05em;font-weight:600;line-height:1.3}
@@ -97,14 +102,122 @@ button,input,select,textarea{font:inherit;color:inherit}
 .row .pc{font-family:var(--disp);font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
 .row>.bar{grid-column:1/-1;margin-top:3px}
 .bar{height:6px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:5px}
-.bar span{display:block;height:100%;background:var(--blue)}
-.bar.full span{background:var(--good)}
-.bar.low span{background:var(--crit)}
+.bar span{display:block;height:100%;background:var(--blue);border-radius:4px}
+.b-g span{background:var(--good)} .b-w span{background:var(--warn)}
+.b-s span{background:var(--serious)} .b-c span{background:var(--crit)}
+.b-g{background:var(--goodw)} .b-w{background:var(--warnw)}
+.b-s{background:var(--seriousw)} .b-c{background:var(--critw)}
+.t-g{color:var(--good)} .t-w{color:var(--warn)} .t-s{color:var(--serious)} .t-c{color:var(--crit)} .t-b{color:var(--blue)}
 .chip{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:600;border:1px solid;white-space:nowrap}
 .c-g{color:var(--good);border-color:var(--good)}
 .c-w{color:var(--warn);border-color:var(--warn)}
 .c-c{color:var(--crit);border-color:var(--crit)}
 .c-m{color:var(--dim);border-color:var(--line)}
+.c-s{color:var(--serious);border-color:var(--serious)}
+
+/* ---------- map ---------- */
+.maprow{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:760px){.maprow{grid-template-columns:300px 1fr;align-items:start}}
+.mapbox{background:var(--s2);border:1px solid var(--line);border-radius:11px;padding:10px;display:grid;place-items:center}
+#mapSvg{width:100%;max-width:270px;height:auto;display:block}
+.bdland{fill:var(--bluew);stroke:var(--accent);stroke-width:1.1;stroke-linejoin:round}
+.udot{cursor:pointer;stroke:var(--s1);stroke-width:1.6;opacity:.92;transition:r .12s}
+.udot:hover{opacity:1;stroke-width:2.4}
+.udot.sel{stroke:var(--ink);stroke-width:2.6}
+.rpin circle{fill:none;stroke:var(--dim);stroke-width:1.4;stroke-dasharray:4 3;opacity:.55}
+.rpin.on circle{stroke:var(--accent);opacity:1;stroke-dasharray:none;stroke-width:1.8}
+.rpin text{font-family:var(--disp);font-size:11px;font-weight:700;fill:var(--dim);text-anchor:middle}
+.rpin.on text{fill:var(--accent)}
+.rpin{cursor:pointer}
+.mapkind{font-size:10.5px;color:var(--dim);text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.mapwho{font-family:var(--disp);font-size:20px;font-weight:700;line-height:1.2;margin-top:2px}
+
+/* ---------- import & report ---------- */
+.drop{display:grid;place-items:center;text-align:center;border:2px dashed var(--line);border-radius:11px;
+  padding:26px 16px;cursor:pointer;color:var(--dim);font-size:13.5px;background:var(--s2);line-height:1.6}
+.drop:hover,.drop.over{border-color:var(--accent);color:var(--accent);background:var(--bluew)}
+.issues{margin-top:11px;border-left:4px solid var(--warn);background:var(--s2);border-radius:0 8px 8px 0;
+  padding:10px 13px;font-size:12.5px;line-height:1.6;max-height:200px;overflow:auto}
+.issues b{color:var(--warn)}
+.rsec{margin-top:22px}
+.rsec h3{font-size:14.5px;padding-left:10px;border-left:3px solid var(--accent);margin-bottom:9px}
+.rfind{display:grid;gap:7px;margin-top:4px}
+.rfind li{list-style:none;font-size:13.5px;line-height:1.6;padding-left:17px;position:relative}
+.rfind li::before{content:"";position:absolute;left:0;top:8px;width:7px;height:7px;border-radius:50%;background:var(--dim)}
+.rfind li.g::before{background:var(--good)} .rfind li.w::before{background:var(--warn)}
+.rfind li.s::before{background:var(--serious)} .rfind li.c::before{background:var(--crit)}
+.rhead{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;
+  padding-bottom:13px;border-bottom:2px solid var(--accent)}
+.rhead .rt{font-size:12px;color:var(--dim);text-align:right;line-height:1.6}
+.rtitle{font-family:var(--disp);font-size:21px;font-weight:700;line-height:1.25}
+.rsub{font-size:13px;color:var(--dim);margin-top:2px}
+
+@media print{
+  @page{size:A4;margin:14mm}
+  body{background:#fff;font-size:11pt}
+  .top,.nav,.bnav,.noprint,#demoBar{display:none!important}
+  .wrap{max-width:none;padding:0}
+  .panel{box-shadow:none;border:1px solid #ccc;break-inside:avoid;page-break-inside:avoid}
+  .rsec{break-inside:avoid;page-break-inside:avoid}
+  .wm::after{opacity:.05}
+  a[href]::after{content:""}
+}
+
+/* ---------- quiet brand watermark ---------- */
+.wm{position:relative;overflow:hidden}
+.wm > *{position:relative;z-index:1}
+.wm::after{content:"";position:absolute;right:-26px;bottom:-34px;width:210px;height:210px;z-index:0;
+  opacity:.045;pointer-events:none;background-repeat:no-repeat;background-size:contain;
+  background-image:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231757ac' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 15c2.2 0 2.2-3 4.4-3s2.2 3 4.4 3 2.2-3 4.4-3 2.2 3 4.4 3'/%3E%3Cpath d='m8 7 2.6 2.6L16 4.2'/%3E%3C/svg%3E")}
+@media (prefers-color-scheme:dark){.wm::after{opacity:.07;
+  background-image:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2384b9f3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 15c2.2 0 2.2-3 4.4-3s2.2 3 4.4 3 2.2-3 4.4-3 2.2 3 4.4 3'/%3E%3Cpath d='m8 7 2.6 2.6L16 4.2'/%3E%3C/svg%3E")}}
+
+/* ---------- gender marks ---------- */
+.gm{font-size:12px;font-weight:600;letter-spacing:.02em}
+.gm .gw{color:var(--orange)} .gm .gmn{color:var(--blue)}
+
+/* ---------- package switch ---------- */
+.pkgwrap{display:flex;align-items:center;gap:7px}
+.pkglab{font-size:10.5px;color:var(--dim);text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.seg button{transition:background .12s}
+
+/* ---------- contract timeline ---------- */
+.tlwrap{overflow-x:auto;margin-top:18px;padding-bottom:4px}
+.tl{position:relative;min-width:540px;height:86px;margin:0 14px}
+.tl .rail{position:absolute;left:0;right:0;top:30px;height:4px;background:var(--line);border-radius:3px}
+.tl .done{position:absolute;left:0;top:30px;height:4px;background:var(--accent);border-radius:3px}
+.tl .now{position:absolute;top:14px;height:36px;width:2px;background:var(--crit)}
+.tl .nowlab{position:absolute;top:0;transform:translateX(-50%);font-size:10px;font-weight:700;color:var(--crit);white-space:nowrap}
+.tl .pt{position:absolute;top:22px;transform:translateX(-50%);text-align:center}
+.tl .dot{width:20px;height:20px;border-radius:50%;border:3px solid var(--s1);display:grid;place-items:center;
+  font-size:10px;font-weight:700;color:#fff;font-family:var(--disp);margin:0 auto;box-shadow:0 0 0 1px var(--line)}
+.tl .d-g{background:var(--good)} .tl .d-w{background:var(--warn)} .tl .d-s{background:var(--serious)}
+.tl .d-c{background:var(--crit)} .tl .d-n{background:var(--dim)}
+.tl .lab{font-size:9.5px;color:var(--dim);margin-top:5px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tl .pct{font-size:10.5px;font-weight:700;font-variant-numeric:tabular-nums;margin-top:1px}
+
+/* ---------- weighted strip ---------- */
+.wstrip{display:flex;height:30px;border-radius:7px;overflow:hidden;border:1px solid var(--line);margin-top:4px}
+.wseg{position:relative;min-width:2px;display:flex;align-items:flex-end}
+.wseg + .wseg{border-left:2px solid var(--s1)}
+.wseg .fill{position:absolute;left:0;bottom:0;width:100%}
+.wseg .wnum{position:relative;width:100%;text-align:center;font-size:10px;font-weight:700;
+  color:var(--ink);line-height:30px;font-variant-numeric:tabular-nums}
+.wseg .wnum.hi{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.wlegend{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:11px}
+.wlegend div{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--dim)}
+.wlegend i{width:10px;height:10px;border-radius:3px;flex:0 0 auto}
+
+/* ---------- funnel ---------- */
+.fun{display:grid;gap:7px}
+.fstep{border:1px solid var(--line);border-radius:9px;padding:9px 12px;background:var(--s2);position:relative;overflow:hidden}
+.fstep .fb{position:absolute;inset:0;width:0;opacity:.17}
+.fstep .fin{position:relative;display:flex;align-items:center;gap:10px}
+.fstep .fnm{flex:1;font-size:13.5px;font-weight:500}
+.fstep .fct{font-family:var(--disp);font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+.fstep .fpc{font-size:11.5px;color:var(--dim);min-width:38px;text-align:right;font-variant-numeric:tabular-nums}
+.block{display:inline-block;margin-left:7px;padding:1px 8px;border-radius:999px;font-size:10.5px;font-weight:700;
+  background:var(--crit);color:#fff;vertical-align:middle}
 .tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin-top:11px}
 table{border-collapse:collapse;width:100%;font-size:13px;min-width:460px}
 th,td{text-align:left;padding:8px 11px;border-bottom:1px solid var(--line)}
@@ -169,7 +282,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 <header class="top"><div class="topin">
   <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 15c2.2 0 2.2-3 4.4-3s2.2 3 4.4 3 2.2-3 4.4-3 2.2 3 4.4 3"/><path d="m8 7 2.6 2.6L16 4.2"/></svg></span>
   <h1 id="hT">EARN Deliverable Tracker<small id="hS">—</small></h1>
-  <span class="seg" id="pkgSeg"></span>
+  <span class="pkgwrap"><span class="pkglab" id="pkgLab">—</span><span class="seg" id="pkgSeg"></span></span>
   <button class="tag" id="bDemo" type="button">ডেমো</button>
   <button class="tag" id="bLang" type="button">English</button>
   <button class="tag" id="bOut" type="button" title="Sign out">↪ প্রস্থান</button>
@@ -181,16 +294,31 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
   <div id="demoBar" hidden></div>
   <!-- ---- MILESTONES ---- -->
   <section class="view" id="v-ms" role="tabpanel">
-    <div class="panel">
+    <div class="panel wm">
       <div class="hero">
         <div><div class="hnum" id="msNum">—</div><div class="hcap" id="msCap">—</div></div>
         <div class="htxt" id="msTxt">—</div>
       </div>
       <div class="stats" id="msStats"></div>
+      <div class="tlwrap"><div class="tl" id="msTl"></div></div>
+    </div>
+    <div class="panel">
+      <h2 id="t_mapH">—</h2><div class="sub" id="t_mapS">—</div>
+      <div class="maprow">
+        <div class="mapbox"><svg id="mapSvg" role="img" aria-label="Bangladesh"></svg></div>
+        <div class="mapside">
+          <div class="mapkind" id="mapKind">—</div>
+          <div class="mapwho" id="mapWho">—</div>
+          <ul class="rfind" id="mapList" style="padding:0;margin:11px 0 0"></ul>
+          <button class="btn" id="mapBack" type="button" hidden style="margin-top:13px">—</button>
+          <div class="note" id="mapNote"></div>
+        </div>
+      </div>
     </div>
     <div class="panel">
       <h2 id="t_indH">—</h2><div class="sub" id="t_indS">—</div>
-      <div class="rows" id="msRows"></div>
+      <div id="msWeight"></div>
+      <div class="rows" id="msRows" style="margin-top:16px"></div>
       <div class="note" id="msNote"></div>
     </div>
     <div class="panel">
@@ -212,7 +340,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 
   <!-- ---- EMPLOYABILITY ---- -->
   <section class="view" id="v-emp" role="tabpanel" hidden>
-    <div class="panel">
+    <div class="panel wm">
       <div class="hero">
         <div><div class="hnum" id="emNum">—</div><div class="hcap" id="emCap">—</div></div>
         <div class="htxt" id="emTxt">—</div>
@@ -250,7 +378,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 
   <!-- ---- VLTC ---- -->
   <section class="view" id="v-vl" role="tabpanel" hidden>
-    <div class="panel">
+    <div class="panel wm">
       <div class="hero">
         <div><div class="hnum" id="vlNum">—</div><div class="hcap" id="vlCap">—</div></div>
         <div class="htxt" id="vlTxt">—</div>
@@ -259,7 +387,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
     </div>
     <div class="panel">
       <h2 id="t_ladH">—</h2><div class="sub" id="t_ladS">—</div>
-      <div class="rows" id="vlLad"></div>
+      <div class="fun" id="vlLad"></div>
     </div>
     <div class="panel entry" id="vlPanel">
       <h2 id="t_vaH">—</h2><div class="sub" id="t_vaS">—</div>
@@ -280,7 +408,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 
   <!-- ---- SAFEGUARDING ---- -->
   <section class="view" id="v-sg" role="tabpanel" hidden>
-    <div class="panel">
+    <div class="panel wm">
       <div class="warnbox" id="sgWarn"></div>
       <div class="hero">
         <div><div class="hnum" id="sgNum">—</div><div class="hcap" id="sgCap">—</div></div>
@@ -309,14 +437,47 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
     </div>
   </section>
 
+  <!-- ---- REPORT & IMPORT ---- -->
+  <section class="view" id="v-rep" role="tabpanel" hidden>
+    <div class="panel noprint">
+      <h2 id="t_tplH">—</h2><div class="sub" id="t_tplS">—</div>
+      <div class="foot2" style="margin-top:0;padding-top:0;border:0">
+        <button class="btn" id="tplBtn" type="button">—</button>
+        <span class="msg" id="tplMsg"></span>
+      </div>
+      <div class="note" id="tplNote"></div>
+    </div>
+
+    <div class="panel noprint entry" id="impPanel">
+      <h2 id="t_impH">—</h2><div class="sub" id="t_impS">—</div>
+      <label class="drop" id="dropArea">
+        <input type="file" id="impFile" accept=".xlsx,.xls" hidden>
+        <span id="dropTxt">—</span>
+      </label>
+      <div id="impPrev"></div>
+      <div class="foot2"><button class="btn pri" id="impBtn" type="button" style="width:auto" disabled>—</button>
+        <span class="msg" id="impMsg"></span></div>
+    </div>
+
+    <div class="panel noprint">
+      <h2 id="t_repH">—</h2><div class="sub" id="t_repS">—</div>
+      <div class="foot2" style="margin-top:0;padding-top:0;border:0">
+        <button class="btn pri" id="repBtn" type="button" style="width:auto">—</button>
+        <button class="btn" id="prnBtn" type="button" hidden>—</button>
+      </div>
+    </div>
+
+    <div id="rep"></div>
+  </section>
+
   <p class="foot" id="foot"></p>
 </main>
 
 <nav class="bnav" id="bnav" role="tablist"></nav>
 </div>
 
-<script src="config.js?v=15"></script>
+<script src="config.js?v=19"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="app.js?v=15"></script>
+<script src="app.js?v=19"></script>
 </body>
 </html>
