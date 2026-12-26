@@ -8,7 +8,7 @@
 
    Developed by Toufique Hossain · EARN Central Team · WAVE Foundation
    ===================================================================== */
-const VERSION = "2.0";
+const VERSION = "2.1";
 
 /* ---------- WAVE's approved share, from the Inception Reports ---------- */
 const PKGS = [
@@ -163,6 +163,7 @@ const S = {
   allH:"ছয়টি ডেলিভারেবল", allS:"পুরো চুক্তিকালের সূচি ও অর্জন।",
   edH:"সূচক হালনাগাদ", edS:"ডেলিভারেবল ও সূচক বেছে নিয়ে অর্জন লিখুন।",
   ed:{ms:"ডেলিভারেবল", ind:"সূচক", tgt:"লক্ষ্যমাত্রা", ach:"অর্জন", by:"হালনাগাদ করেছেন"},
+  pubBar:"<b>প্রদর্শনী সংস্করণ — সব সংখ্যা কাল্পনিক।</b> EARN অগ্রগতি অ্যাপটি কীভাবে কাজ করে তা দেখানোর জন্য। এখানে WAVE-এর কোনো বাস্তব তথ্য নেই, কিছু সংরক্ষণও করা যায় না।",
   pkgLab:"প্যাকেজ", tlNow:"আজ", bottleneck:"প্রধান বাধা", demoBtn:"ডেমো", demoBar:"<b>ডেমো তথ্য — বাস্তব নয়।</b> ED ও ব্যবস্থাপনাকে অ্যাপের কাজ দেখানোর জন্য বানানো কাল্পনিক সংখ্যা। ডেটাবেসে কিছুই লেখা হয়নি, আসল তথ্যও বদলায়নি। সাধারণ অবস্থায় ফিরতে উপরে <b>ডেমো</b> বোতামটি আবার চাপুন।",
   yes:"সম্পন্ন", no:"হয়নি", outAsk:"প্রস্থান করবেন? পরে আবার ইমেইল ও পাসওয়ার্ড দিতে হবে।",
   /* employability */
@@ -260,6 +261,7 @@ const S = {
   allH:"The six deliverables", allS:"Schedule and achievement across the contract.",
   edH:"Update an indicator", edS:"Choose a deliverable and an indicator, then enter the achievement.",
   ed:{ms:"Deliverable", ind:"Indicator", tgt:"Target", ach:"Achieved", by:"Updated by"},
+  pubBar:"<b>Preview — every figure here is invented.</b> It shows how the EARN progress app works. No real WAVE data appears here, and nothing can be saved.",
   pkgLab:"Package", tlNow:"Today", bottleneck:"Bottleneck", demoBtn:"Demo", demoBar:"<b>Illustrative data — not real.</b> Invented figures, to show management what the app does. Nothing has been written to the database and no real record has changed. Press <b>Demo</b> again to return to the live data.",
   yes:"Done", no:"Not done", outAsk:"Sign out? You will need your email and password again.",
   emCap:"Still earning at one year",
@@ -837,7 +839,7 @@ $("sgSave").addEventListener("click", async ()=>{
 
 /* ---------- data ---------- */
 async function load(){
-  if(demo){ demoFill(); render(); return; }
+  if(demo || publicView){ demoFill(); render(); return; }
   const [pr, vl, co] = await Promise.all([
     sb.from("progress").select("*"),
     sb.from("vltc").select("*"),
@@ -1154,7 +1156,8 @@ function upzStats(code){                       // code = upazila name, or null f
 }
 
 let mapPick = null;
-let msPick  = null;   // a deliverable the user has clicked on; null = the one that is due next
+let msPick  = null;
+let publicView = false;   // ?view=1 — a signed-out preview, demo data only   // a deliverable the user has clicked on; null = the one that is due next
 function drawMap(){
   const t = T();
   const groups = {};
@@ -1259,8 +1262,8 @@ function show(){
 function render(){
   const t = T();
   $("demoBar").hidden = !demo;
-  $("demoBar").innerHTML = t.demoBar;
-  document.querySelectorAll(".entry").forEach(el => el.hidden = demo);
+  $("demoBar").innerHTML = publicView ? t.pubBar : t.demoBar;
+  document.querySelectorAll(".entry").forEach(el => el.hidden = demo || publicView);
   $("bDemo").classList.toggle("on", demo);
   $("bDemo").textContent = t.demoBtn;
   if(view==="ms")  renderMs();
@@ -1370,6 +1373,19 @@ async function start(){
 
 /* ---------- boot ---------- */
 (async function boot(){
+  publicView = /[?&]view=1(&|$)/.test(location.search);
+  if(publicView){
+    demo = true; isMgmt = false; me = null;
+    ["sg"].forEach(v => { const i = VIEWS.indexOf(v); if(i >= 0) VIEWS.splice(i, 1); });
+    $("bDemo").hidden = true;
+    $("bOut").hidden = true;
+    $("login").hidden = true;
+    $("app").hidden = false;
+    applyLang();
+    await load();
+    if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
+    return;
+  }
   if(!window.EARN_CONFIG || !EARN_CONFIG.url || EARN_CONFIG.url.indexOf("PASTE") === 0){
     $("login").classList.remove("checking");
     $("lgMsg").style.color = "var(--crit)";
