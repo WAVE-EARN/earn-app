@@ -188,11 +188,16 @@ button,input,select,textarea{font:inherit;color:inherit}
 .tl .done{position:absolute;left:0;top:30px;height:4px;background:var(--accent);border-radius:3px}
 .tl .now{position:absolute;top:14px;height:36px;width:2px;background:var(--crit)}
 .tl .nowlab{position:absolute;top:0;transform:translateX(-50%);font-size:10px;font-weight:700;color:var(--crit);white-space:nowrap}
-.tl .pt{position:absolute;top:22px;transform:translateX(-50%);text-align:center}
+.tl .pt{position:absolute;top:22px;transform:translateX(-50%);text-align:center;cursor:pointer}
+.tl .pt:hover .dot{box-shadow:0 0 0 3px var(--bluew)}
+tr.pickms{cursor:pointer}
+tr.pickms:hover td{background:var(--s2)}
+tr.pickms.on td{background:var(--bluew)}
 .tl .dot{width:20px;height:20px;border-radius:50%;border:3px solid var(--s1);display:grid;place-items:center;
   font-size:10px;font-weight:700;color:#fff;font-family:var(--disp);margin:0 auto;box-shadow:0 0 0 1px var(--line)}
 .tl .d-g{background:var(--good)} .tl .d-w{background:var(--warn)} .tl .d-s{background:var(--serious)}
 .tl .d-c{background:var(--crit)} .tl .d-n{background:var(--dim)}
+.tl .seldot{box-shadow:0 0 0 2px var(--ink)}
 .tl .lab{font-size:9.5px;color:var(--dim);margin-top:5px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .tl .pct{font-size:10.5px;font-weight:700;font-variant-numeric:tabular-nums;margin-top:1px}
 
@@ -297,7 +302,8 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
     <div class="panel wm">
       <div class="hero">
         <div><div class="hnum" id="msNum">—</div><div class="hcap" id="msCap">—</div></div>
-        <div class="htxt" id="msTxt">—</div>
+        <div><div class="htxt" id="msTxt">—</div>
+          <button class="btn" id="msBack" type="button" hidden style="margin-top:11px">—</button></div>
       </div>
       <div class="stats" id="msStats"></div>
       <div class="tlwrap"><div class="tl" id="msTl"></div></div>
@@ -476,8 +482,8 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 <nav class="bnav" id="bnav" role="tablist"></nav>
 </div>
 
-<script src="config.js?v=19"></script>
+<script src="config.js?v=20"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="app.js?v=19"></script>
+<script src="app.js?v=20"></script>
 </body>
 </html>

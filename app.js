@@ -8,7 +8,7 @@
 
    Developed by Toufique Hossain · EARN Central Team · WAVE Foundation
    ===================================================================== */
-const VERSION = "1.9";
+const VERSION = "2.0";
 
 /* ---------- WAVE's approved share, from the Inception Reports ---------- */
 const PKGS = [
@@ -154,8 +154,10 @@ const S = {
   msCap:"পরবর্তী ডেলিভারেবল",
   msTxt:(n,d,p,c)=>`<b class="t-b">${n}</b> জমা দিতে হবে ${d}। সূচকের ভিত্তিতে এখন পর্যন্ত অর্জন <b class="t-${c}">${p}%</b>।`,
   msTxtOver:(n)=>`<b>${n}</b>-এর সময় পেরিয়ে গেছে।`,
+  msTxtPast:(n,d,p,c)=>`<b class="t-b">${n}</b> জমার তারিখ ছিল ${d}। চূড়ান্ত অর্জন <b class="t-${c}">${p}%</b>।`,
+  msBack:"বর্তমান ডেলিভারেবলে ফিরুন",
   msDone:"সব ডেলিভারেবলের সময় পার হয়েছে।",
-  st:{upz:"উপজেলা", due:"জমার তারিখ", left:"বাকি দিন", month:"চুক্তির মাস", score:"ওজনভিত্তিক অর্জন", vltc:"VLTC লক্ষ্য", ben:"beneficiary লক্ষ্য", fem:"নারী লক্ষ্য"},
+  st:{upz:"উপজেলা", over:"দিন পেরিয়েছে", due:"জমার তারিখ", left:"বাকি দিন", month:"চুক্তির মাস", score:"ওজনভিত্তিক অর্জন", vltc:"VLTC লক্ষ্য", ben:"beneficiary লক্ষ্য", fem:"নারী লক্ষ্য"},
   indH:"এই ডেলিভারেবলের সূচক", indS:"চওড়া মানে ToR-এ কত ওজন, উঁচু মানে কতটা অর্জিত।",
   indNote:"ওজন ও সূচকের নাম ToR থেকে নেওয়া। লক্ষ্যমাত্রা Consultant প্রস্তাব করে, তাই সেটি সম্পাদনাযোগ্য।",
   allH:"ছয়টি ডেলিভারেবল", allS:"পুরো চুক্তিকালের সূচি ও অর্জন।",
@@ -249,8 +251,10 @@ const S = {
   msCap:"Next deliverable",
   msTxt:(n,d,p,c)=>`<b class="t-b">${n}</b> is due ${d}. Weighted achievement so far is <b class="t-${c}">${p}%</b>.`,
   msTxtOver:(n)=>`<b>${n}</b> is past its due date.`,
+  msTxtPast:(n,d,p,c)=>`<b class="t-b">${n}</b> was due ${d}. Final achievement <b class="t-${c}">${p}%</b>.`,
+  msBack:"Back to the live deliverable",
   msDone:"All deliverable dates have passed.",
-  st:{upz:"upazilas", due:"Due", left:"Days left", month:"Contract month", score:"Weighted achievement", vltc:"VLTC target", ben:"Beneficiary target", fem:"Female target"},
+  st:{upz:"upazilas", over:"days past due", due:"Due", left:"Days left", month:"Contract month", score:"Weighted achievement", vltc:"VLTC target", ben:"Beneficiary target", fem:"Female target"},
   indH:"Indicators for this deliverable", indS:"Width is the weight the ToR gives it; height is how far it has come.",
   indNote:"Indicator names and weights are taken from the ToR. Targets are proposed by the Consultant, so they stay editable.",
   allH:"The six deliverables", allS:"Schedule and achievement across the contract.",
@@ -426,7 +430,8 @@ function currentMs(){
 
 /* ---------- milestones view ---------- */
 function renderMs(){
-  const t = T(), cur = currentMs();
+  const t = T(), live = currentMs();
+  const cur = MS.find(m => m.id === msPick) || live;
 
   if(!cur){
     $("msNum").textContent = "—";
@@ -435,10 +440,12 @@ function renderMs(){
     $("msStats").innerHTML = "";
   } else {
     const d = daysTo(cur.due), sc = scoreFor(cur.id);
-    $("msNum").textContent = d;
-    $("msNum").style.color = d<=30 ? tone("c") : d<=90 ? tone("w") : tone("b");
-    $("msCap").textContent = t.st.left;
-    $("msTxt").innerHTML = t.msTxt(esc(nm(cur)), esc(cur.due), sc, band(sc));
+    $("msNum").textContent = Math.abs(d);
+    $("msNum").style.color = d < 0 ? tone("n") : d<=30 ? tone("c") : d<=90 ? tone("w") : tone("b");
+    $("msCap").textContent = d < 0 ? t.st.over : t.st.left;
+    $("msTxt").innerHTML = (d < 0 ? t.msTxtPast(esc(nm(cur)), esc(cur.due), sc, band(sc))
+                                  : t.msTxt(esc(nm(cur)), esc(cur.due), sc, band(sc)));
+    $("msBack").hidden = !msPick || (live && cur.id === live.id);
     const p = P();
     $("msStats").innerHTML = [
       {k:t.st.due,   v:cur.due},
@@ -453,8 +460,9 @@ function renderMs(){
   drawTimeline(cur);
   drawMap();
 
-  // indicators of the current deliverable
+  // indicators of whichever deliverable is on screen
   const msId = cur ? cur.id : MS[MS.length-1].id;
+  $("t_indH").textContent = t.indH + " — " + nm(MS.find(m=>m.id===msId) || {bn:"",en:""});
   const list = IND[msId] || [];
   drawWeights(msId, list);
   $("msRows").innerHTML = list.map(i=>{
@@ -484,24 +492,32 @@ function renderMs(){
                  : d<=90 ? `<span class="chip c-w">${esc(t.days(d))}</span>`
                  : `<span class="chip c-g">${esc(t.days(d))}</span>`;
       const future = d > 0 && m.id !== (currentMs()||{}).id;
-      return `<tr><td>${esc(sh(m))}</td><td>${m.month}</td><td class="num">${esc(m.due)}</td>
+      return `<tr class="pickms ${m.id === msId ? "on" : ""}" data-m="${m.id}"><td>${esc(sh(m))}</td><td>${m.month}</td><td class="num">${esc(m.due)}</td>
         <td class="r ${future ? "" : "t-"+band(sc)}"><b>${sc}%</b></td><td>${chip}</td></tr>`;
     }).join("") + `</tbody></table></div>`;
+  $("msAll").querySelectorAll(".pickms").forEach(tr =>
+    tr.addEventListener("click", () => { msPick = tr.dataset.m; renderMs(); window.scrollTo({top:0,behavior:"smooth"}); }));
 
   fillEditor();
 }
 
 /* The whole contract on one rail: six deliverables, and where today sits. */
-function drawTimeline(cur){ $("msTl").innerHTML = timelineHTML(cur); }
+function drawTimeline(cur){
+  $("msTl").innerHTML = timelineHTML(cur);
+  $("msTl").querySelectorAll(".pickms").forEach(el =>
+    el.addEventListener("click", () => { msPick = el.dataset.m; renderMs(); }));
+}
 function timelineHTML(cur){
   const t = T(), now = spanPct(today());
+  const liveId = (currentMs() || {}).id;          // the one that is actually due next
   const dots = MS.map(m=>{
     const d = daysTo(m.due), sc = scoreFor(m.id);
-    const future = d > 0 && (!cur || m.id !== cur.id);
+    const future = d > 0 && m.id !== liveId;      // not yet in play, so no score to show
     const c = future ? "n" : band(sc);
+    const on = cur && m.id === cur.id;
     const i = MS.indexOf(m) + 1;
-    return `<div class="pt" style="left:${spanPct(m.due)}%">
-      <div class="dot d-${c}" title="${esc(nm(m))}">${i}</div>
+    return `<div class="pt pickms" data-m="${m.id}" style="left:${spanPct(m.due)}%">
+      <div class="dot d-${c} ${on ? "seldot" : ""}" title="${esc(nm(m))}">${i}</div>
       <div class="lab">${esc(m.due.slice(0,7))}</div>
       <div class="pct ${future ? "" : "t-"+c}">${future ? "—" : sc+"%"}</div>
     </div>`;
@@ -1138,6 +1154,7 @@ function upzStats(code){                       // code = upazila name, or null f
 }
 
 let mapPick = null;
+let msPick  = null;   // a deliverable the user has clicked on; null = the one that is due next
 function drawMap(){
   const t = T();
   const groups = {};
@@ -1286,6 +1303,7 @@ function applyLang(){
   Object.entries(L).forEach(([id,[g,k]])=>{ const el=$(id); if(el) el.textContent = t[g][k]; });
   ["edSave","coSave","vlSave","sgSave"].forEach(id=> $(id).textContent = t.save);
   $("mapBack").textContent = t.mBack;
+  $("msBack").textContent = t.msBack;
   $("foot").innerHTML = t.foot.replace("{V}", VERSION);
   fillSelect("sg_cat", SG_CAT); fillSelect("sg_sev", SG_SEV);
   fillSelect("sg_ch", SG_CH);   fillSelect("sg_st", SG_ST);
@@ -1314,6 +1332,7 @@ $("dropArea").addEventListener("drop", e=>{
 $("impBtn").addEventListener("click", runImport);
 $("repBtn").addEventListener("click", buildReport);
 $("mapBack").addEventListener("click", ()=>{ mapPick = null; drawMap(); });
+$("msBack").addEventListener("click", ()=>{ msPick = null; renderMs(); });
 $("prnBtn").addEventListener("click", ()=> window.print());
 $("bOut").addEventListener("click", async ()=>{
   if(!confirm(T().outAsk)) return;
