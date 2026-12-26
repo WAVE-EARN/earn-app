@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NEED HELP</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#c62829">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="NEED HELP">
+<link rel="icon" href="help-192.png">
+<link rel="apple-touch-icon" href="help-192.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@600;700&family=Hind+Siliguri:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#17191c;--dim:#5a6068;--line:#dcdfe4;--soft:#f4f5f7;--sos:#c62829;--ok:#157a2c;--warn:#8a5a00;--disp:"Anek Bangla","Hind Siliguri",system-ui,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0e0e0e;--ink:#efefef;--dim:#a6a6a6;--line:#333;--soft:#1b1b1b;--sos:#d93a3b;--ok:#4cc464;--warn:#f0b840;color-scheme:dark}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font-family:"Hind Siliguri",system-ui,sans-serif;font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%}
+main{max-width:460px;min-height:100%;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 18px max(18px,env(safe-area-inset-bottom));display:flex;flex-direction:column;text-align:center}
+h1{font-family:var(--disp);font-size:28px;line-height:1.3;margin:0;text-wrap:balance}
+p{margin:0}button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #6ea8f0;outline-offset:3px}
+.bar{display:flex;gap:9px;justify-content:space-between}
+.b{border:1px solid var(--line);background:var(--soft);border-radius:9px;padding:10px 15px;font-size:15px;cursor:pointer;color:var(--ink);text-decoration:none}
+.exit{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.sim{margin-top:14px;border:1px solid var(--warn);border-radius:10px;padding:9px 12px;font-size:14px;color:var(--warn)}
+.mid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px 0}
+#go{width:min(74vw,42vh,310px);aspect-ratio:1;border:0;border-radius:50%;background:var(--sos);color:#fff;font-family:var(--disp);font-weight:700;font-size:clamp(34px,11.5vw,54px);line-height:1.05;cursor:pointer;box-shadow:0 0 0 14px color-mix(in srgb,var(--sos) 22%,transparent);margin:34px 14px 14px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#go:active{transform:scale(.97)}#go:disabled{opacity:.65}
+#say{min-height:52px;margin-top:20px;font-size:17px;font-weight:600;text-wrap:balance}#say.bad{color:var(--sos)}
+.tick{width:78px;height:78px;border-radius:50%;background:var(--ok);display:grid;place-items:center;margin-bottom:14px}.tick svg{width:44px;height:44px}
+#okP{color:var(--dim);margin-top:5px;font-size:17px}
+form{width:100%;text-align:left;margin-top:22px;border-top:1px solid var(--line);padding-top:16px}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:4px}
+input,textarea{width:100%;border:1px solid var(--line);background:var(--soft);border-radius:9px;padding:12px;font-size:17px}
+.n{font-size:13.5px;color:var(--dim);margin:4px 0 13px}
+.send{width:100%;border:0;background:var(--ink);color:var(--bg);border-radius:9px;padding:13px;font-weight:600;font-size:16px;margin-top:12px;cursor:pointer}
+#addSay{min-height:24px;margin-top:8px;font-size:15px;font-weight:600;color:var(--ok)}#addSay.bad{color:var(--sos)}
+.keep{display:flex;gap:12px;align-items:center;text-align:left;border:1px solid var(--line);border-radius:11px;padding:11px 13px;margin-bottom:15px;font-size:14.5px}
+.keep div{flex:1}.keep button{white-space:nowrap}
+.tel{border-top:1px solid var(--line);padding-top:13px}.tel p{font-size:14.5px;font-weight:600;margin-bottom:9px}
+.tel div{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.tel a{border:1px solid var(--line);background:var(--soft);border-radius:10px;padding:8px 4px;color:var(--ink);text-decoration:none;font-size:12.5px;line-height:1.35}
+.tel b{display:block;font-family:var(--disp);font-size:25px;line-height:1.2}
+.at{font-size:13px;color:var(--dim);margin-top:12px}
+</style>
+</head>
+<body>
+<main>
+  <div class="bar"><button class="b" id="lang" type="button"></button><button class="b exit" id="exit" type="button"></button></div>
+  <div class="sim" id="sim" hidden></div>
+  <section class="mid" id="ask">
+    <h1 id="h"></h1>
+    <button id="go" type="button">NEED<br>HELP</button>
+    <p id="say" role="alert"></p>
+  </section>
+  <section class="mid" id="done" hidden>
+    <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <div role="status"><h1 id="okH"></h1><p id="okP"></p></div>
+    <form id="more" autocomplete="off">
+      <label for="ph" id="phL"></label><input id="ph" type="tel" maxlength="25" autocomplete="off"><p class="n" id="phN"></p>
+      <label for="ms" id="msL"></label><textarea id="ms" rows="2" maxlength="300" autocomplete="off"></textarea>
+      <button class="send" id="add"></button><p id="addSay" role="status"></p>
+    </form>
+  </section>
+  <div class="keep" id="keep" hidden><div id="keepT"></div><button class="b" id="keepB" type="button" hidden></button></div>
+  <div class="tel"><p id="telP"></p><div>
+    <a href="tel:999"><b>999</b><span id="t1"></span></a><a href="tel:109"><b>109</b><span id="t2"></span></a><a href="tel:1098"><b>1098</b><span id="t3"></span></a></div></div>
+  <p class="at" id="at"></p>
+</main>
+<script src="config.js?v=31"></script>
+<script>
+"use strict";
+/* One red button. No login, no scan, nothing to type.
+   ?v=S12  the VLTC this phone belongs to (remembered after the first opening)
+   ?k=1    a phone or tablet shared at the VLTC: goes back to the button by itself
+   ?view=1 preview: nothing leaves the phone */
+const S = {
+bn:{ lang:"English", exit:"দ্রুত বেরিয়ে যান", h:"সাহায্য দরকার? বোতামটি চাপুন", sending:"সংকেত যাচ্ছে…",
+  wait:"এখনো যায়নি, আবার চেষ্টা চলছে। ইন্টারনেট দেখুন, এই পাতা খোলা রাখুন। জরুরি হলে নিচের নম্বরে ফোন করুন।",
+  busy:"সংকেত যায়নি। এখনই নিচের নম্বরে ফোন করুন।",
+  okH:"সংকেত পৌঁছেছে", okP:"ঢাকার কেন্দ্রীয় টিম দেখলেই এখানে জানতে পারবেন।", seenH:"টিম আপনার সংকেত দেখেছে", seenP:"কেন্দ্রীয় টিম এখন এটি নিয়ে কাজ করছে।",
+  simH:"এভাবেই সংকেত যাবে", simP:"এটি প্রদর্শনী। এখান থেকে সংকেত কোথাও যায়নি।", sim:"এটি প্রদর্শনী। এখানে চাপলে কারও কাছে সংকেত যায় না।",
+  ph:"ফোন নম্বর (না দিলেও চলবে)", phN:"এই নম্বরে ফোন করা আপনার জন্য নিরাপদ হলে তবেই দিন। নম্বর না দিলে টিম ফোন করতে পারবে না।",
+  ms:"কী হয়েছে (না লিখলেও চলবে)", add:"টিমকে জানান", added:"টিমের কাছে পৌঁছেছে।", addBad:"এই তথ্যটুকু যায়নি। আগের সংকেত টিমের কাছে আছে। আবার চাপুন।", shut:"টিম এই সংকেতের কাজ শেষ করেছে।",
+  keep:"বোতামটি ফোনের পর্দায় রাখুন। পরে এক চাপেই খুলবে।", keepB:"পর্দায় রাখুন",
+  keepI:"ফোনের পর্দায় রাখতে নিচের শেয়ার চিহ্ন চেপে Add to Home Screen বেছে নিন।", keepM:"ফোনের পর্দায় রাখতে ওপরের ⋮ চিহ্ন চেপে Add to Home screen বেছে নিন।",
+  tel:"এখনই বিপদে থাকলে ফোন করুন, টাকা লাগে না", t1:"পুলিশ, অ্যাম্বুলেন্স", t2:"নারী ও শিশু নির্যাতন", t3:"শিশু সহায়তা", at:"WAVE Foundation · EARN প্রকল্প" },
+en:{ lang:"বাংলা", exit:"Leave quickly", h:"Need help? Press the button", sending:"Sending the signal…",
+  wait:"Not sent yet, still trying. Check the internet and keep this page open. If it is urgent, call a number below.",
+  busy:"The signal did not go. Call a number below now.",
+  okH:"Your signal has arrived", okP:"This page will tell you when the central team in Dhaka has seen it.", seenH:"The team has seen your signal", seenP:"The central team is now working on it.",
+  simH:"This is how the signal goes", simP:"This is a preview. No signal has left this phone.", sim:"This is a preview. Pressing here alerts nobody.",
+  ph:"Phone number (optional)", phN:"Give a number only if it is safe for you to be called on it. Without one, the team cannot phone you.",
+  ms:"What happened (optional)", add:"Tell the team", added:"The team has it.", addBad:"These details did not go. The team still has your first signal. Press again.", shut:"The team has finished with this signal.",
+  keep:"Keep this button on your phone's screen. It then opens with one tap.", keepB:"Add to screen",
+  keepI:"To keep it on your phone, press the share icon and choose Add to Home Screen.", keepM:"To keep it on your phone, press ⋮ at the top and choose Add to Home screen.",
+  tel:"In danger now? Call, it is free", t1:"Police, ambulance", t2:"Violence against women, children", t3:"Child helpline", at:"WAVE Foundation · EARN Project" }};
+const $ = id => document.getElementById(id), q = new URLSearchParams(location.search);
+const get = k => { try{ return localStorage.getItem(k); }catch(e){ return null; } }, put = (k, v) => { try{ localStorage.setItem(k, v); }catch(e){} };
+const view = q.get("view") === "1", kiosk = q.get("k") === "1";
+const clean = s => String(s || "").replace(/[০-৯]/g, d => "০১২৩৪৫৬৭৮৯".indexOf(d));
+const code = (m => m ? m[1].toUpperCase() + Number(m[2]) : "")(/^\s*([sc])[\s-]*0*(\d{1,4})\s*$/i.exec(clean(q.get("v") || (view ? "" : get("earn_help_v")))));
+if(code && !view) put("earn_help_v", code);
+let L = "bn", tok = null, state = "ask", watch = null, retry = null, idle = null, prompt_ = null, busy = false, sayKey = "", sayBad = false, addKey = "", addBad_ = false;
+const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+/* On an iPhone the icon must keep the address with the VLTC code, so no manifest there. */
+if(!ios && !view){ const l = document.createElement("link"); l.rel = "manifest"; l.href = "help.json"; document.head.appendChild(l); }
+
+function draw(){
+  const t = S[L], seen = state === "seen" && !view;
+  document.documentElement.lang = L;
+  $("lang").textContent = t.lang; $("exit").textContent = t.exit; $("h").textContent = t.h;
+  $("sim").hidden = !view; $("sim").textContent = t.sim;
+  $("say").textContent = sayKey ? t[sayKey] : ""; $("say").className = sayBad ? "bad" : "";
+  $("ask").hidden = state !== "ask"; $("done").hidden = state === "ask";
+  $("okH").textContent = view ? t.simH : seen ? t.seenH : t.okH; $("okP").textContent = view ? t.simP : seen ? t.seenP : t.okP;
+  $("phL").textContent = t.ph; $("phN").textContent = t.phN; $("msL").textContent = t.ms; $("add").textContent = t.add;
+  $("addSay").textContent = addKey ? t[addKey] : ""; $("addSay").className = addBad_ ? "bad" : "";
+  $("keep").hidden = standalone || kiosk || view || state !== "ask";
+  $("keepT").textContent = prompt_ ? t.keep : ios ? t.keepI : t.keepM; $("keepB").hidden = !prompt_; $("keepB").textContent = t.keepB;
+  $("telP").textContent = t.tel; ["t1","t2","t3"].forEach(k => $(k).textContent = t[k]);
+  $("at").textContent = t.at + (code ? " · VLTC " + code : "");
+}
+async function rpc(fn, body){
+  const c = window.EARN_CONFIG, ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 15000);
+  try{
+    const r = await fetch(c.url + "/rest/v1/rpc/" + fn, { method:"POST", signal:ctl.signal, cache:"no-store", headers:{ "Content-Type":"application/json", apikey:c.key }, body:JSON.stringify(body) });
+    const out = await r.json().catch(() => null);
+    if(!r.ok) throw new Error(out && out.message || "http " + r.status);
+    return out;
+  } finally { clearTimeout(tm); }
+}
+function newId(){
+  if(crypto.randomUUID) return crypto.randomUUID();
+  const b = crypto.getRandomValues(new Uint8Array(16)); b[6] = b[6] & 15 | 64; b[8] = b[8] & 63 | 128;
+  return [...b].map((x, i) => ([4,6,8,10].includes(i) ? "-" : "") + x.toString(16).padStart(2, "0")).join("");
+}
+/* The page never says "arrived" unless the database has answered. The same
+   number goes with every retry, so one press is one signal. */
+async function send(){
+  if(busy) return;
+  busy = true; clearTimeout(retry); tok = tok || newId();
+  const mine = tok;
+  $("go").disabled = true; sayKey = "sending"; sayBad = false; draw();
+  try{
+    let st = "new";
+    if(!view){ const out = await rpc("send_help", { p_token:mine, p_message:"NEED HELP", p_vltc:code, p_phone:"" }); if(!out || !out.ref) throw new Error("no answer"); st = out.status; }
+    state = st === "new" ? "sent" : "seen"; sayKey = "";
+    if(navigator.vibrate) try{ navigator.vibrate(120); }catch(e){}
+    if(!view) watch = setInterval(async () => { try{ const s = await rpc("help_status", { p_token:mine }); if(s && s !== "new" && tok === mine){ state = "seen"; clearInterval(watch); draw(); } }catch(e){} }, 10000);
+    rest();
+  }catch(e){ sayBad = true; sayKey = /busy/.test(String(e && e.message)) ? "busy" : "wait"; retry = setTimeout(send, 6000); }
+  busy = false; $("go").disabled = false; draw();
+}
+function reset(){
+  clearInterval(watch); clearTimeout(retry); clearTimeout(idle);
+  tok = null; state = "ask"; sayKey = addKey = ""; $("ph").value = $("ms").value = ""; draw(); scrollTo(0, 0);
+}
+function rest(){ if(!kiosk) return; clearTimeout(idle); if(state !== "ask") idle = setTimeout(reset, 60000); }   // a shared phone keeps nothing on screen
+$("go").addEventListener("click", send);
+addEventListener("online", () => { if(state === "ask" && tok) send(); });
+["pointerdown","keydown"].forEach(e => addEventListener(e, rest));
+$("more").addEventListener("submit", async e => {
+  e.preventDefault();
+  const phone = clean($("ph").value).trim(), msg = $("ms").value.trim();
+  if(!phone && !msg) return;
+  $("add").disabled = true;
+  try{ if(!view) await rpc("add_help", { p_token:tok, p_message:msg, p_vltc:"", p_phone:phone }); addKey = "added"; addBad_ = false; $("ph").value = $("ms").value = ""; }
+  catch(x){ addBad_ = true; addKey = /closed/.test(String(x && x.message)) ? "shut" : "addBad"; }
+  $("add").disabled = false; draw();
+});
+$("lang").addEventListener("click", () => { L = L === "bn" ? "en" : "bn"; draw(); });
+$("exit").addEventListener("click", () => { $("ph").value = $("ms").value = ""; document.body.innerHTML = ""; location.replace("https://www.google.com/search?q=weather"); });
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); prompt_ = e; draw(); });
+$("keepB").addEventListener("click", async () => { const p = prompt_; prompt_ = null; if(p){ p.prompt(); try{ await p.userChoice; }catch(e){} } draw(); });
+addEventListener("pageshow", e => { if(e.persisted) location.reload(); });
+if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+draw();
+</script>
+</body>
+</html>

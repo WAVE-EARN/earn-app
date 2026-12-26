@@ -1,129 +1,38 @@
-# EARN Deliverable Tracker — WAVE Foundation
+# EARN Deliverable Tracker
 
-ষাণ্মাসিক ডেলিভারেবল, কর্মসংস্থান, VLTC প্রস্তুতি ও সুরক্ষা সাড়াদান —
-S-14 সিলেট ও S-9.3 চট্টগ্রাম, শুধু WAVE-এর নিজস্ব অংশ।
+Progress tracking for WAVE Foundation's share of the EARN Project
+(Economic Acceleration and Resilience for NEET), packages S-14 Sylhet and S-9.3 Chattogram.
+It complements the DYD MIS and does not replace it.
 
-ফোনে ইনস্টল হয়, নেট ছাড়াও খোলে, পরে Play Store-এ দেওয়া যায়।
-
----
-
-## ফাইলগুলো কী
-
-| ফাইল | কাজ |
+| Module | What it covers |
 |---|---|
-| `index.html` | পুরো পর্দা |
-| `app.js` | হিসাব, ভাষা, ডেটাবেস |
-| `config.js` | **আপনাকে পূরণ করতে হবে** — Supabase ঠিকানা ও key |
-| `schema.sql` | Supabase-এ একবার চালাতে হবে |
-| `manifest.json` | অ্যাপের নাম, রং, আইকন |
-| `sw.js` | নেট ছাড়া চলার ব্যবস্থা |
-| `icon-*.png` | আইকন |
+| Milestones | Six deliverables, weighted indicators, upazila map |
+| Employability | Training to work to one-year earnings, by batch |
+| VLTC | Readiness gates and bottleneck |
+| SHE policy | Policy summary, NEED HELP signal, 24-hour acknowledgement register |
+| Report | One-click progress report, Excel template and import |
 
----
+## Records
 
-## ধাপ ১ — Supabase-এ টেবিল বানান
+- A VLTC is identified by its code: `S…` for S-14, `C…` for S-9.3.
+- A batch is identified by package + VLTC code + trade + batch name. Entering the same batch again updates it.
 
-১. Supabase → আপনার `earn-app` প্রকল্প → বাঁদিকে **SQL Editor**
-২. **New query**
-৩. `schema.sql` ফাইলটা খুলে পুরোটা কপি করে ওখানে পেস্ট করুন
-৪. **Run**
+## NEED HELP
 
-নিচে সবুজ "Success" এলে হয়ে গেছে।
+One press records a signal and alerts the central team in Dhaka and the gender focal point.
+No name is asked. The words and phone number are erased when the message is closed.
+The case register holds no names, identities or contact details.
+It does not replace emergency services: 999, 109, 1098.
 
-## ধাপ ২ — নিজের ইউজার বানান
+Three ways in, all without a login: a one-button page kept on her own phone (`help.html?v=S12`),
+the same page on a phone shared at the VLTC (`&k=1`), and a QR poster.
 
-১. বাঁদিকে **Authentication** → **Users** → **Add user** → **Create new user**
-২. আপনার ইমেইল ও একটা পাসওয়ার্ড দিন
-   (পাসওয়ার্ডটা নিজের কাছে রাখুন — কাউকে পাঠাবেন না)
-৩. **Auto Confirm User** চালু রাখুন → **Create user**
-৪. আবার **SQL Editor** → New query → নিচেরটা চালান
-   (ইমেইলের জায়গায় আপনার ইমেইল):
+## Release 3.0
 
-```sql
-update public.profiles
-set role = 'mgmt'
-where id = (select id from auth.users where email = 'আপনার@ইমেইল.com');
-```
+1. Run `update-v3.sql` in the database. The last table should show OK on every line.
+2. Upload `index.html`, `app.js`, `sw.js`, `help.html`, `help.json`, `help-192.png`, `help-512.png` and `earn-intro.mp4`.
+3. Open the app and refresh once.
 
-`mgmt` মানে ব্যবস্থাপনা — সুরক্ষা রেজিস্টার শুধু এরাই দেখতে পান।
-মাঠের কর্মীদের জন্য এই শেষ ধাপটা **করবেন না**, তাহলে তাঁরা `field` থাকবেন।
+Installable web app (PWA). Access is by approved account. Row-level security applies to every table.
 
-## ধাপ ৩ — config.js পূরণ করুন
-
-Supabase → **Project Settings** → **API**। দুটো জিনিস লাগবে:
-
-* **Project URL** → `url`
-* **anon public** key → `key`
-
-`config.js` খুলে দুটো জায়গায় বসান।
-
-> **service_role** key কখনো এখানে দেবেন না, কাউকে পাঠাবেন না, GitHub-এ তুলবেন না।
-> ওটা সব নিরাপত্তা নিয়ম পাশ কাটিয়ে যায়। `anon public` key ব্রাউজারের জন্যই বানানো, ওটা নিরাপদ।
-
-## ধাপ ৪ — GitHub-এ তুলুন
-
-১. `github.com/WAVE-EARN/earn-app` খুলুন
-২. **Add file** → **Upload files**
-৩. এই ফোল্ডারের সব ফাইল টেনে ছাড়ুন
-৪. **Commit changes**
-
-## ধাপ ৫ — ওয়েবসাইট চালু করুন
-
-১. ওই repo-তে **Settings** → বাঁদিকে **Pages**
-২. Source: **Deploy from a branch**
-৩. Branch: **main**, folder: **/ (root)** → **Save**
-৪. ২-৩ মিনিট পর ঠিকানা আসবে:
-   `https://wave-earn.github.io/earn-app/`
-
-এই ঠিকানাটাই আপনার অ্যাপ। ফোনে খুলে **"Add to Home screen"** চাপলে
-আইকনসহ অ্যাপের মতো বসে যাবে।
-
----
-
-## কে কী দেখেন
-
-| | ডেলিভারেবল | কর্মসংস্থান | VLTC | সুরক্ষা রেজিস্টার |
-|---|---|---|---|---|
-| `mgmt` | ✓ | ✓ | ✓ | ✓ |
-| `field` | ✓ | ✓ | ✓ | — |
-
-## সুরক্ষা পর্দা সম্পর্কে
-
-এই পর্দায় **কোনো নাম, পরিচয় বা যোগাযোগের তথ্য রাখা হয় না** — ইচ্ছাকৃতভাবে।
-শুধু থাকে: ঘটনার ধরন, মাত্রা, উপজেলা, কোন মাধ্যমে এসেছে, কখন এসেছে,
-কখন প্রাপ্তি স্বীকার করা হয়েছে, এখন কী অবস্থায় আছে।
-
-ভুক্তভোগীর বিস্তারিত থাকে সুরক্ষা ফোকাল পয়েন্টের নিজস্ব সুরক্ষিত ফাইলে,
-এই সিস্টেমে নয়। এটাই ভুক্তভোগী-কেন্দ্রিক (survivor-centred) চর্চা এবং
-World Bank-এর SEA/SH দিকনির্দেশনার সঙ্গে সঙ্গতিপূর্ণ।
-
-অ্যাপ মাপে **২৪ ঘণ্টার মধ্যে প্রাপ্তি স্বীকার** হয়েছে কি না —
-নিষ্পত্তি নয়। নিষ্পত্তিতে তদন্ত লাগে, সেটা ২৪ ঘণ্টায় হয় না।
-প্রাপ্তি স্বীকারের দায়িত্বটাই ২৪ ঘণ্টার।
-
----
-
-## সংখ্যাগুলো কোথা থেকে
-
-* **সূচক ও ওজন** — EARN ToR, Section 8 ও 10
-* **লক্ষ্যমাত্রা** — অনুমোদিত Inception Report (DAM-WAVE JV, সেপ্টেম্বর ২০২৬)
-* **মাইলফলকের মাস** — চুক্তি স্বাক্ষর ১৬ জুলাই ২০২৬ ধরে হিসাব
-
-লক্ষ্যমাত্রা অ্যাপের ভিতর থেকেই বদলানো যায়, কারণ ToR অনুযায়ী
-লক্ষ্যমাত্রা Consultant প্রস্তাব করে।
-
-এটি DYD MIS-এর বিকল্প নয়, পরিপূরক। DYD MIS-এ হয় beneficiary, CG,
-VLTC, trainer-এর ডেটা এন্ট্রি। এখানে দেখা যায় WAVE নিজের
-ডেলিভারেবলের কতটা কোথায়।
-
----
-
-## পরে — Play Store
-
-অ্যাপটা PWA, তাই [pwabuilder.com](https://www.pwabuilder.com) দিয়ে
-Android package (.aab) বানানো যায়। Play Console-এ একবার US$25 লাগে।
-WAVE-এর organization account হলে ১২ জন tester-এর ১৪ দিনের শর্ত লাগে না।
-
----
-
-Developed by **Toufique Hossain** · EARN Central Team · WAVE Foundation
+Developed by Toufique Hossain · EARN Central Team · WAVE Foundation

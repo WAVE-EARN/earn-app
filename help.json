@@ -1,0 +1,17 @@
+{
+  "id": "./help.html",
+  "name": "NEED HELP — WAVE Foundation",
+  "short_name": "NEED HELP",
+  "lang": "bn",
+  "start_url": "./help.html",
+  "scope": "./help.html",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#c62829",
+  "theme_color": "#c62829",
+  "icons": [
+    { "src": "help-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "help-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "help-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

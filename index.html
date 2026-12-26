@@ -18,15 +18,15 @@
   --blue:#257de0; --orange:#f47230;
   --good:#0aac23; --warn:#fbb315; --serious:#f18a59; --crit:#dc3c3d;
   --goodw:#e3f6e6; --warnw:#fdf1d8; --seriousw:#fdeae0; --critw:#fae0e0; --bluew:#e2eefb;
-  --accent:#1757ac;
+  --accent:#1757ac; --onacc:#ffffff; --sos:#c62829;
   --disp:"Anek Bangla","Hind Siliguri",system-ui,sans-serif;
   --body:"Hind Siliguri",system-ui,sans-serif;
   color-scheme:light;
 }
-@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){
+@media screen and (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){
   --bg:#0e0e0e; --s1:#191919; --s2:#212121; --line:#333333;
   --ink:#efefef; --dim:#9c9c9c;
-  --blue:#338ced; --orange:#e76624; --accent:#84b9f3;
+  --blue:#338ced; --orange:#e76624; --accent:#84b9f3; --onacc:#0c2038; --sos:#d93a3b;
   --goodw:#133318; --warnw:#3a2e10; --seriousw:#3a2318; --critw:#3a1b1c; --bluew:#15273d;
   color-scheme:dark;
 }}
@@ -41,7 +41,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* ---------- login ---------- */
-#login{position:fixed;inset:0;background:var(--bg);display:grid;place-items:center;padding:22px;z-index:200}
+#login{position:fixed;inset:0;background:var(--bg);display:grid;place-items:center;padding:22px;z-index:200;overflow:auto}
 #login.checking .card{visibility:hidden}
 .card{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:26px;max-width:380px;width:100%}
 .mark{width:46px;height:46px;border-radius:12px;background:var(--accent);display:grid;place-items:center;margin-bottom:15px}
@@ -53,8 +53,9 @@ button,input,select,textarea{font:inherit;color:inherit}
 .f input,.f select,.f textarea{border:1px solid var(--line);background:var(--s1);border-radius:8px;padding:10px 12px;width:100%}
 .btn{border:1px solid var(--line);background:var(--s2);border-radius:8px;padding:9px 15px;font-size:14px;cursor:pointer;white-space:nowrap}
 .btn:hover{border-color:var(--accent);color:var(--accent)}
-.pri{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600;width:100%;padding:11px}
-.pri:hover{opacity:.9;color:#fff}
+.pri{background:var(--accent);border-color:var(--accent);color:var(--onacc);font-weight:600;width:100%;padding:11px}
+.pri:hover{opacity:.9;color:var(--onacc)}
+.btn:disabled{opacity:.5;cursor:default}
 .msg{font-size:13px;margin-top:10px;min-height:19px}
 
 /* ---------- shell ---------- */
@@ -67,7 +68,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .top h1 small{display:block;font-family:var(--body);font-weight:400;font-size:12px;color:var(--dim)}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .seg button{border:0;background:var(--s2);padding:6px 12px;font-size:13px;cursor:pointer;color:var(--dim)}
-.seg button[aria-pressed="true"]{background:var(--accent);color:#fff;font-weight:600}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--onacc);font-weight:600}
 .tag{border:1px solid var(--line);background:var(--s2);border-radius:6px;padding:4px 9px;font-size:12px;color:var(--dim);cursor:pointer}
 .nav{background:var(--s1);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
 .navin{max-width:1100px;margin:0 auto;padding:0 10px;display:flex;gap:2px;overflow-x:auto}
@@ -76,12 +77,91 @@ button,input,select,textarea{font:inherit;color:inherit}
 .wrap{max-width:1100px;margin:0 auto;padding:0 16px 56px}
 .panel{background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:17px 18px;margin-top:15px;
   box-shadow:0 1px 2px rgba(16,24,40,.04),0 1px 3px rgba(16,24,40,.06)}
-@media (prefers-color-scheme:dark){.panel{box-shadow:none}}
+@media screen and (prefers-color-scheme:dark){.panel{box-shadow:none}}
 .panel h2{font-size:16px;padding-left:11px;border-left:3px solid var(--accent);line-height:1.3}
 .panel .sub{padding-left:11px}
 .panel .sub{color:var(--dim);font-size:13px;margin:3px 0 14px}
 .view[hidden]{display:none}
 .bnav{display:none}
+
+/* ---------- logos, film, NEED HELP ---------- */
+.lgo img{display:block;width:auto;height:38px}
+.brandbar{background:var(--s1);border-bottom:1px solid var(--line)}
+.brandin{max-width:1100px;margin:0 auto;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:14px}
+.lglogos,.rlogos{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:20px}
+.brandin [data-logo=earn] .lgo img{height:50px}
+.lglogos .lgo img{height:30px}.lglogos [data-logo=earn] .lgo img{height:58px}
+@media(max-width:430px){.lglogos{gap:9px}.lglogos .lgo img{height:25px}.lglogos [data-logo=earn] .lgo img{height:48px}}
+@media(max-width:345px){.lglogos .lgo img{height:20px}.lglogos [data-logo=earn] .lgo img{height:38px}}
+.rlogos .lgo img{height:42px}.rlogos .lgo:nth-child(2) img{height:62px}
+.vidcard{display:flex;align-items:center;gap:13px;width:100%;text-align:left;border:1px solid var(--line);background:var(--s1);
+  border-radius:12px;padding:9px;cursor:pointer;margin-top:15px}
+.vidcard:hover{border-color:var(--accent)}
+.vidthumb{position:relative;flex:0 0 116px;aspect-ratio:16/9;border-radius:8px;background:#2b3c3c center/cover}
+.vidthumb::after{content:"";position:absolute;inset:0;margin:auto;width:32px;height:32px;border-radius:50%;
+  background:rgba(0,0,0,.62) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff'%3E%3Cpath d='M9 6.5v11l8.5-5.5z'/%3E%3C/svg%3E") center/22px no-repeat}
+.vidh{display:block;font-family:var(--disp);font-weight:600;font-size:15.5px;line-height:1.3}
+.vids{display:block;font-size:12.5px;color:var(--dim);line-height:1.4;margin-top:1px}
+#vidBox{position:fixed;inset:0;z-index:400;background:rgba(0,0,0,.88);display:grid;place-content:center;justify-items:center;gap:14px;padding:16px}
+#vid{width:min(960px,calc(100vw - 32px));max-height:76vh;border-radius:10px;background:#000}
+#vidX{background:none;border:1px solid #888;color:#fff}
+.sos{border:0;border-radius:8px;background:var(--sos);color:#fff;font-weight:700;font-size:13px;letter-spacing:.02em;padding:8px 13px;cursor:pointer;white-space:nowrap}
+.sos:hover{filter:brightness(1.1)}
+.sos.big{width:100%;padding:12px;font-size:15px;margin-top:11px}
+#helpAlarm{position:sticky;top:0;z-index:60;width:100%;border:0;background:var(--sos);color:#fff;font-weight:700;font-size:15px;padding:13px 16px;cursor:pointer}
+#helpPage{position:fixed;inset:0;z-index:300;background:var(--bg);overflow:auto;-webkit-overflow-scrolling:touch}
+.hpin{max-width:480px;margin:0 auto;padding:14px 18px calc(34px + env(safe-area-inset-bottom))}
+.hptop{display:flex;align-items:center;gap:8px;margin-bottom:22px}
+#hpExit{margin-left:auto;background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.hpin h1{font-size:27px;font-weight:700}
+.hpin .lead{margin:7px 0 18px;font-size:16px;line-height:1.55}
+.hpin .f{margin-bottom:15px}.hpin .f label{font-size:14px;color:var(--ink)}
+.hpin .f input{font-size:17px;padding:13px 14px}
+.hpin{text-align:center}.hpin .f,.hot p{text-align:left}
+.hpsend{display:block;width:204px;height:204px;margin:26px auto 14px;border:0;border-radius:50%;background:var(--sos);color:#fff;font-family:var(--disp);
+  font-weight:700;font-size:38px;line-height:1.08;letter-spacing:.01em;cursor:pointer;box-shadow:0 0 0 12px color-mix(in srgb,var(--sos) 24%,transparent)}
+.hpsend:active{transform:scale(.97)}.hpsend:disabled{opacity:.6}
+.hpcount{min-height:27px;margin:20px 0 8px;font-size:18px;font-weight:600}
+.hpcancel{font-size:15px;padding:11px 20px}
+#hpAdd{margin-top:22px;text-align:left}#hpAdd h2{font-size:19px}#hpAdd>p{margin:4px 0 15px;color:var(--dim);font-size:14.5px;line-height:1.5}
+.poli{display:grid;gap:18px 26px;margin-top:4px}@media(min-width:820px){.poli{grid-template-columns:repeat(3,1fr)}}
+.poli h3{font-size:15px;padding-bottom:7px;border-bottom:2px solid var(--accent);margin-bottom:9px}
+.poli dl{margin:0}.poli dt{font-weight:600;font-size:14px;margin-top:9px}.poli dd{margin:1px 0 0;font-size:14px;line-height:1.6;color:var(--dim)}
+#hpErr{color:var(--crit);font-weight:600;font-size:15px;line-height:1.5}#hpErr:not(:empty){margin:13px 0 0}
+.hpwho{font-size:13.5px;color:var(--dim);line-height:1.55;margin:15px 0 0}
+.hot{margin-top:26px;padding-top:18px;border-top:1px solid var(--line)}
+.hot p{margin:0 0 11px;font-weight:600;font-size:15px;line-height:1.5}
+.hot div{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.hot a{display:block;text-align:center;border:1px solid var(--line);background:var(--s1);border-radius:10px;padding:11px 6px;color:var(--ink);text-decoration:none}
+.hot a b{display:block;font-family:var(--disp);font-size:25px;line-height:1.1;font-variant-numeric:tabular-nums}
+.hot a span{font-size:12px;color:var(--dim);line-height:1.35;display:block;margin-top:3px}
+#hpDone{border:2px solid var(--blue);border-radius:13px;background:var(--s1);padding:20px}
+#hpDone.seen{border-color:var(--good)}
+#hpDone h1{font-size:23px}#hpDone p{margin:8px 0 0;font-size:15.5px;line-height:1.55}
+#hpDone .btn{margin-top:15px}
+#hpSim{border:1px solid var(--warn);border-radius:10px;padding:11px 14px;font-size:14px;line-height:1.5;margin-bottom:18px;background:var(--s1)}
+.hreq{border:1px solid var(--line);border-radius:11px;padding:13px 15px;background:var(--s2);margin-top:10px}
+.hreq.new{border:2px solid var(--sos);background:var(--critw)}
+.hreqt{display:flex;align-items:center;gap:9px;font-size:13px}.hago{margin-left:auto;color:var(--dim)}
+.hreq.new .hago{color:var(--ink)}
+.hmsg{font-family:var(--disp);font-size:20px;font-weight:700;margin:7px 0;line-height:1.3;overflow-wrap:anywhere}
+.hreq dl{display:grid;grid-template-columns:auto 1fr;gap:2px 13px;margin:0;font-size:14px}.hreq dt{color:var(--dim)}.hreq dd{margin:0}
+.hreq a{color:var(--accent);font-weight:600}
+.hact{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.hact .btn{width:auto;padding:9px 15px}
+#poster{margin:16px auto 0;max-width:400px;background:#fff;color:#111;border:1px solid var(--line);border-radius:10px;padding:26px 24px;text-align:center}
+#poster h2{border:0;padding:0;font-size:29px;font-weight:700;color:#111}
+#poster svg{width:62%;margin:12px auto 8px;display:block}
+#poster p{margin:5px 0;font-size:15px;line-height:1.5}#poster strong{display:block;font-family:var(--disp);font-size:34px;color:#c62829;line-height:1.15}
+#poster .psm{font-size:13px;color:#444}#poster .pem{font-weight:700;margin-top:13px}#poster .pcode{font-size:12.5px;color:#555}
+.qrtop{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}.qrtop .msg{margin:0 0 10px}
+.ways{display:grid;gap:18px 26px;margin-top:18px}@media(min-width:820px){.ways{grid-template-columns:repeat(3,1fr)}}
+.ways section{display:flex;flex-direction:column;border-top:2px solid var(--accent);padding-top:10px}.ways h3{font-size:15px}
+.ways p{margin:4px 0 12px;font-size:14px;line-height:1.6;color:var(--dim)}.ways section>div{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.sosb,.sosb:hover{background:var(--sos);border-color:var(--sos);color:#fff;font-weight:600}
+.plogos{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.plogos img{height:31px}.plogos img:nth-child(2){height:52px}
+.steps{margin:0 0 12px;padding-left:22px;font-size:14px;line-height:1.7}
+#chTopic{display:block;font:600 14px/1.5 ui-monospace,Consolas,monospace;background:var(--s2);border:1px solid var(--line);border-radius:8px;padding:10px 12px;overflow-wrap:anywhere;user-select:all}
+#ppList input{width:20px;height:20px;accent-color:var(--accent)}
 
 /* ---------- pieces ---------- */
 .hero{display:grid;gap:15px;grid-template-columns:1fr}
@@ -154,12 +234,20 @@ button,input,select,textarea{font:inherit;color:inherit}
 
 @media print{
   @page{size:A4;margin:14mm}
-  body{background:#fff;font-size:11pt}
-  .top,.nav,.bnav,.noprint,#demoBar{display:none!important}
+  html,body{background:#fff}body{font-size:11pt}
+  .brandbar,.top,.nav,.bnav,.noprint,#demoBar,#helpAlarm{display:none!important}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .wrap{max-width:none;padding:0}
   .panel{box-shadow:none;border:1px solid #ccc;break-inside:avoid;page-break-inside:avoid}
   .rsec{break-inside:avoid;page-break-inside:avoid}
   .wm::after{opacity:.05}
+  body.posterprint #app>*:not(.wrap),body.posterprint .wrap>*:not(#v-sg),body.posterprint #v-sg>*:not(#qrPanel),body.posterprint #qrPanel>*:not(#poster){display:none!important}
+  body.posterprint #qrPanel{border:0;padding:0;background:#fff}body.posterprint .plogos{padding:0 6px}
+  body.posterprint #poster{border:0;max-width:none;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body.posterprint #poster h2{font-size:52px}body.posterprint #poster svg{width:105mm}
+  body.posterprint #poster p{font-size:23px}body.posterprint #poster strong{font-size:66px}
+  body.posterprint #poster .psm{font-size:19px}body.posterprint #poster .pcode{font-size:17px}body.posterprint .plogos img{height:54px}body.posterprint .plogos img:nth-child(2){height:96px}
+  #foot{display:none}#rep .stats{grid-template-columns:repeat(3,1fr)}
   a[href]::after{content:""}
 }
 
@@ -169,7 +257,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .wm::after{content:"";position:absolute;right:-26px;bottom:-34px;width:210px;height:210px;z-index:0;
   opacity:.045;pointer-events:none;background-repeat:no-repeat;background-size:contain;
   background-image:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231757ac' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 15c2.2 0 2.2-3 4.4-3s2.2 3 4.4 3 2.2-3 4.4-3 2.2 3 4.4 3'/%3E%3Cpath d='m8 7 2.6 2.6L16 4.2'/%3E%3C/svg%3E")}
-@media (prefers-color-scheme:dark){.wm::after{opacity:.07;
+@media screen and (prefers-color-scheme:dark){.wm::after{opacity:.07;
   background-image:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2384b9f3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 15c2.2 0 2.2-3 4.4-3s2.2 3 4.4 3 2.2-3 4.4-3 2.2 3 4.4 3'/%3E%3Cpath d='m8 7 2.6 2.6L16 4.2'/%3E%3C/svg%3E")}}
 
 /* ---------- gender marks ---------- */
@@ -247,7 +335,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 @media(max-width:759px){
   .nav{display:none}
   .wrap{padding:0 13px calc(84px + env(safe-area-inset-bottom))}
-  .bnav{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;
+  .bnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;
     background:var(--s1);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
   .bnav button{border:0;background:none;padding:8px 2px 9px;display:flex;flex-direction:column;align-items:center;gap:3px;
     font-size:10.5px;font-weight:600;color:var(--dim);cursor:pointer;line-height:1.2}
@@ -256,7 +344,10 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
   .topin{padding:10px 13px;flex-wrap:wrap}
   .top h1{font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .top h1 small{display:none}
-  .seg{flex:1 1 100%;display:flex}.seg button{flex:1;padding:7px}
+  .pkgwrap{flex:1 1 100%;order:3}.pkglab{display:none}
+  .seg{flex:1;display:flex}.seg button{flex:1;padding:9px 7px;white-space:nowrap}
+  .topin .tag{order:4;padding:7px 12px;font-size:13px}.topin .sos{order:2}
+  .brandin{padding:9px 13px}.brandin .lgo img{height:29px}.brandin [data-logo=dyd] .lgo img{height:31px}.brandin [data-logo=earn] .lgo img{height:41px}
   .stats{grid-template-columns:repeat(2,1fr)}
   .stats .st:last-child:nth-child(odd){grid-column:span 2}
   .panel{padding:15px;border-radius:13px}
@@ -268,7 +359,8 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 <!-- ================= LOGIN ================= -->
 <section id="login" class="checking">
   <div class="card">
-    <div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 15c2.2 0 2.2-3 4.4-3s2.2 3 4.4 3 2.2-3 4.4-3 2.2 3 4.4 3"/><path d="m8 7 2.6 2.6L16 4.2"/></svg></div>
+    <div class="lglogos"><span data-logo="wave"></span><span data-logo="earn"></span><span data-logo="dyd"></span></div>
+    <div class="mark" hidden><svg viewBox="0 0 24 24" fill="none" stroke="var(--onacc)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 15c2.2 0 2.2-3 4.4-3s2.2 3 4.4 3 2.2-3 4.4-3 2.2 3 4.4 3"/><path d="m8 7 2.6 2.6L16 4.2"/></svg></div>
     <h1 id="lgT">EARN Deliverable Tracker</h1>
     <div class="sub" id="lgS">WAVE Foundation</div>
     <form id="lgForm" autocomplete="on">
@@ -277,6 +369,8 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
       <button class="btn pri" type="submit" id="lgBtn">Sign in</button>
     </form>
     <div class="msg" id="lgMsg"></div>
+    <button class="sos big" type="button">NEED HELP</button>
+    <button class="vidcard" type="button"><span class="vidthumb"></span><span><span class="vidh">—</span><span class="vids">—</span></span></button>
     <div style="margin-top:14px;text-align:center"><button class="tag" id="lgLang" type="button">English</button></div>
     <div id="lgDiag" style="margin-top:12px;font-size:11px;color:var(--dim);text-align:center;word-break:break-word"></div>
   </div>
@@ -284,10 +378,13 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 
 <!-- ================= APP ================= -->
 <div id="app" hidden>
+<button id="helpAlarm" type="button" hidden></button>
+<div class="brandbar"><div class="brandin"><span data-logo="wave"></span><span data-logo="earn"></span><span data-logo="dyd"></span></div></div>
 <header class="top"><div class="topin">
-  <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 15c2.2 0 2.2-3 4.4-3s2.2 3 4.4 3 2.2-3 4.4-3 2.2 3 4.4 3"/><path d="m8 7 2.6 2.6L16 4.2"/></svg></span>
+  <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="var(--onacc)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 15c2.2 0 2.2-3 4.4-3s2.2 3 4.4 3 2.2-3 4.4-3 2.2 3 4.4 3"/><path d="m8 7 2.6 2.6L16 4.2"/></svg></span>
   <h1 id="hT">EARN Deliverable Tracker<small id="hS">—</small></h1>
   <span class="pkgwrap"><span class="pkglab" id="pkgLab">—</span><span class="seg" id="pkgSeg"></span></span>
+  <button class="sos" type="button">NEED HELP</button>
   <button class="tag" id="bDemo" type="button">ডেমো</button>
   <button class="tag" id="bLang" type="button">English</button>
   <button class="tag" id="bOut" type="button" title="Sign out">↪ প্রস্থান</button>
@@ -299,6 +396,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
   <div id="demoBar" hidden></div>
   <!-- ---- MILESTONES ---- -->
   <section class="view" id="v-ms" role="tabpanel">
+    <button class="vidcard" type="button"><span class="vidthumb"></span><span><span class="vidh">—</span><span class="vids">—</span></span></button>
     <div class="panel wm">
       <div class="hero">
         <div><div class="hnum" id="msNum">—</div><div class="hcap" id="msCap">—</div></div>
@@ -365,7 +463,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
       <h2 id="t_cohH">—</h2><div class="sub" id="t_cohS">—</div>
       <div class="grid">
         <div class="f"><label for="co_up" id="l_coUp">—</label><input id="co_up" type="text"></div>
-        <div class="f"><label for="co_code" id="l_coCode">—</label><input id="co_code" type="text" placeholder="S147"></div>
+        <div class="f"><label for="co_code" id="l_coCode">—</label><input id="co_code" type="text" placeholder="S12"></div>
         <div class="f"><label for="co_trade" id="l_coTrade">—</label><input id="co_trade" type="text"></div>
         <div class="f"><label for="co_batch" id="l_coBatch">—</label><input id="co_batch" type="text" placeholder="Batch 1"></div>
         <div class="f"><label id="l_coNS">—</label><label style="display:flex;gap:7px;align-items:center;font-size:13.5px;color:var(--ink)"><input id="co_ns" type="checkbox" style="width:auto"><span id="l_coNS2">—</span></label></div>
@@ -398,7 +496,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
     <div class="panel entry" id="vlPanel">
       <h2 id="t_vaH">—</h2><div class="sub" id="t_vaS">—</div>
       <div class="grid">
-        <div class="f"><label for="vl_code" id="l_vlCode">—</label><input id="vl_code" type="text" placeholder="S147"></div>
+        <div class="f"><label for="vl_code" id="l_vlCode">—</label><input id="vl_code" type="text" placeholder="S12"></div>
         <div class="f"><label for="vl_up" id="l_vlUp">—</label><input id="vl_up" type="text"></div>
         <div class="f"><label for="vl_un" id="l_vlUn">—</label><input id="vl_un" type="text"></div>
         <div class="f"><label for="vl_by" id="l_vlBy">—</label><input id="vl_by" type="text"></div>
@@ -414,14 +512,26 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 
   <!-- ---- SAFEGUARDING ---- -->
   <section class="view" id="v-sg" role="tabpanel" hidden>
-    <div class="panel wm">
+    <div class="panel" id="sgOpen">
+      <h2 id="t_opH">—</h2><div class="sub" id="t_opS">—</div>
+      <button class="sos big" type="button" style="margin-top:0">NEED HELP</button>
+    </div>
+    <div class="panel" id="poPanel">
+      <h2 id="t_poH">—</h2><div class="sub" id="t_poS">—</div>
+      <div class="poli" id="poList"></div><div class="note" id="poN" style="margin-top:15px"></div>
+    </div>
+    <div class="panel wm" id="sgReg">
       <div class="warnbox" id="sgWarn"></div>
       <div class="hero">
         <div><div class="hnum" id="sgNum">—</div><div class="hcap" id="sgCap">—</div></div>
         <div class="htxt" id="sgTxt">—</div>
       </div>
       <div class="stats" id="sgStats"></div>
+    </div>    <div class="panel" id="hpInbox" hidden>
+      <h2 id="t_inH">—</h2><div class="sub" id="t_inS">—</div>
+      <div id="hpList"></div><span class="msg" id="hpInMsg"></span>
     </div>
+
     <div class="panel entry" id="sgPanel">
       <h2 id="t_sgaH">—</h2><div class="sub" id="t_sgaS">—</div>
       <div class="grid">
@@ -437,9 +547,29 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
       </div>
       <div class="foot2"><button class="btn pri" id="sgSave" type="button" style="width:auto">—</button><span class="msg" id="sgMsg"></span></div>
     </div>
-    <div class="panel">
+    <div class="panel" id="sgListP">
       <h2 id="t_sglH">—</h2><div class="sub" id="t_sglS">—</div>
       <div id="sgList"></div>
+    </div>
+    <div class="panel" id="qrPanel">
+      <h2 id="t_qrH">—</h2><div class="sub" id="t_qrS">—</div>
+      <div class="qrtop"><div class="f" style="margin:0;max-width:130px"><label for="qrCode" id="l_qr">—</label><input id="qrCode" type="text" placeholder="S12" autocapitalize="characters"></div><span class="msg" id="qrMsg" role="status"></span></div>
+      <div class="ways">
+        <section><h3 id="t_w1">—</h3><p id="t_w1s">—</p><div><button class="btn sosb" id="waBtn" type="button">—</button><button class="btn" id="cpBtn" type="button">—</button><button class="btn" id="opBtn" type="button">—</button></div></section>
+        <section><h3 id="t_w2">—</h3><p id="t_w2s">—</p><div><button class="btn" id="cpBtn2" type="button">—</button><button class="btn" id="opBtn2" type="button">—</button></div></section>
+        <section><h3 id="t_w3">—</h3><p id="t_w3s">—</p><div><button class="btn" id="qrBtn" type="button">—</button><button class="btn" id="qrPrint" type="button" hidden>—</button></div></section>
+      </div>
+      <div id="poster" hidden></div>
+    </div>
+    <div class="panel" id="chPanel" hidden>
+      <h2 id="t_chH">—</h2><div class="sub" id="t_chS">—</div>
+      <ol class="steps" id="chL"></ol><code id="chTopic">…</code>
+      <div class="foot2" style="border:0;padding-top:0"><button class="btn" id="chCopy" type="button">—</button><button class="btn" id="chTest" type="button">—</button><span class="msg" id="chMsg" style="margin:0"></span></div>
+      <div class="note" id="chN"></div>
+    </div>
+    <div class="panel" id="ppPanel" hidden>
+      <h2 id="t_ppH">—</h2><div class="sub" id="t_ppS">—</div>
+      <div id="ppList"></div><span class="msg" id="ppMsg"></span>
     </div>
   </section>
 
@@ -482,8 +612,38 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 <nav class="bnav" id="bnav" role="tablist"></nav>
 </div>
 
-<script src="config.js?v=21"></script>
+<!-- ================= NEED HELP ================= -->
+<section id="helpPage" hidden aria-labelledby="hpH"><div class="hpin">
+  <div class="hptop"><button class="btn" id="hpBack" type="button">—</button><button class="btn" id="hpLang" type="button">—</button><button class="btn" id="hpExit" type="button">—</button></div>
+  <div id="hpSim" hidden></div>
+  <div id="hpForm">
+    <h1 id="hpH">—</h1><p class="lead" id="hpP">—</p>
+    <button class="hpsend" id="hpSend" type="button">NEED<br>HELP</button>
+    <p class="hpcount" id="hpCount" role="status"></p>
+    <button class="btn hpcancel" id="hpCancel" type="button" hidden>—</button>
+    <p id="hpErr" role="alert"></p>
+    <p class="hpwho" id="hpWho"></p>
+  </div>
+  <div id="hpDone" hidden role="status">
+    <h1 id="hpOkH">—</h1><p id="hpOkP"></p>
+    <p style="font-size:14px;color:var(--dim)"><span id="hpRefL"></span> <b id="hpRef"></b></p>
+    <button class="btn pri" id="hpGo" type="button" hidden>—</button>
+  </div>
+  <div id="hpAdd" hidden>
+    <h2 id="hpAddH">—</h2><p id="hpAddS">—</p>
+    <div class="f"><label for="hpPhone" id="hpPhL">—</label><input id="hpPhone" type="tel" maxlength="25" autocomplete="off"><div class="note" id="hpPhN" style="margin-top:3px;font-size:13px"></div></div>
+    <div class="f"><label for="hpV" id="hpVL">—</label><input id="hpV" type="text" maxlength="12" placeholder="S12" autocomplete="off" autocapitalize="characters"></div>
+    <div class="f"><label for="hpMsg" id="hpMsgL">—</label><textarea id="hpMsg" rows="3" maxlength="300" autocomplete="off"></textarea></div>
+    <button class="btn pri" id="hpAddB" type="button">—</button><div class="msg" id="hpAddMsg" role="status"></div>
+  </div>
+  <div class="hot"><p id="hpHot"></p><div>
+    <a href="tel:999"><b>999</b><span id="hp999"></span></a><a href="tel:109"><b>109</b><span id="hp109"></span></a><a href="tel:1098"><b>1098</b><span id="hp1098"></span></a></div></div>
+</div></section>
+
+<div id="vidBox" hidden><video id="vid" controls playsinline preload="none"></video><button class="btn" id="vidX" type="button">—</button></div>
+
+<script src="config.js?v=31"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="app.js?v=21"></script>
+<script src="app.js?v=31"></script>
 </body>
 </html>
