@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>NEED HELP</title>
+<title>সাহায্য চাই</title>
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#c62829">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="NEED HELP">
+<meta name="apple-mobile-web-app-title" content="সাহায্য চাই">
 <link rel="icon" href="help-192.png">
 <link rel="apple-touch-icon" href="help-192.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,6 +30,7 @@ p{margin:0}button,input,textarea{font:inherit;color:inherit}
 .sim{margin-top:14px;border:1px solid var(--warn);border-radius:10px;padding:9px 12px;font-size:14px;color:var(--warn)}
 .mid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px 0}
 #go{width:min(74vw,42vh,310px);aspect-ratio:1;border:0;border-radius:50%;background:var(--sos);color:#fff;font-family:var(--disp);font-weight:700;font-size:clamp(34px,11.5vw,54px);line-height:1.05;cursor:pointer;box-shadow:0 0 0 14px color-mix(in srgb,var(--sos) 22%,transparent);margin:34px 14px 14px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#go b{display:block}#go i{display:block;font-style:normal;font-size:.42em;letter-spacing:.06em;margin-top:.22em;opacity:.92}
 #go:active{transform:scale(.97)}#go:disabled{opacity:.65}
 #say{min-height:52px;margin-top:20px;font-size:17px;font-weight:600;text-wrap:balance}#say.bad{color:var(--sos)}
 .tick{width:78px;height:78px;border-radius:50%;background:var(--ok);display:grid;place-items:center;margin-bottom:14px}.tick svg{width:44px;height:44px}
@@ -38,6 +39,7 @@ form{width:100%;text-align:left;margin-top:22px;border-top:1px solid var(--line)
 label{display:block;font-weight:600;font-size:15px;margin-bottom:4px}
 input,textarea{width:100%;border:1px solid var(--line);background:var(--soft);border-radius:9px;padding:12px;font-size:17px}
 .n{font-size:13.5px;color:var(--dim);margin:4px 0 13px}
+.chk{display:flex;gap:10px;align-items:center;margin-top:13px;font-size:15px}.chk input{width:auto;flex:0 0 auto;transform:scale(1.3)}
 .send{width:100%;border:0;background:var(--ink);color:var(--bg);border-radius:9px;padding:13px;font-weight:600;font-size:16px;margin-top:12px;cursor:pointer}
 #addSay{min-height:24px;margin-top:8px;font-size:15px;font-weight:600;color:var(--ok)}#addSay.bad{color:var(--sos)}
 .keep{display:flex;gap:12px;align-items:center;text-align:left;border:1px solid var(--line);border-radius:11px;padding:11px 13px;margin-bottom:15px;font-size:14.5px}
@@ -55,7 +57,7 @@ input,textarea{width:100%;border:1px solid var(--line);background:var(--soft);bo
   <div class="sim" id="sim" hidden></div>
   <section class="mid" id="ask">
     <h1 id="h"></h1>
-    <button id="go" type="button">NEED<br>HELP</button>
+    <button id="go" type="button"><b>সাহায্য<br>চাই</b><i>NEED HELP</i></button>
     <p id="say" role="alert"></p>
   </section>
   <section class="mid" id="done" hidden>
@@ -64,6 +66,7 @@ input,textarea{width:100%;border:1px solid var(--line);background:var(--soft);bo
     <form id="more" autocomplete="off">
       <label for="ph" id="phL"></label><input id="ph" type="tel" maxlength="25" autocomplete="off"><p class="n" id="phN"></p>
       <label for="ms" id="msL"></label><textarea id="ms" rows="2" maxlength="300" autocomplete="off"></textarea>
+      <label class="chk"><input id="bh" type="checkbox"><span id="bhL"></span></label>
       <button class="send" id="add"></button><p id="addSay" role="status"></p>
     </form>
   </section>
@@ -86,7 +89,7 @@ bn:{ lang:"English", exit:"দ্রুত বেরিয়ে যান", h:"
   okH:"সংকেত পৌঁছেছে", okP:"ঢাকার কেন্দ্রীয় টিম দেখলেই এখানে জানতে পারবেন।", seenH:"টিম আপনার সংকেত দেখেছে", seenP:"কেন্দ্রীয় টিম এখন এটি নিয়ে কাজ করছে।",
   simH:"এভাবেই সংকেত যাবে", simP:"এটি প্রদর্শনী। এখান থেকে সংকেত কোথাও যায়নি।", sim:"এটি প্রদর্শনী। এখানে চাপলে কারও কাছে সংকেত যায় না।",
   ph:"ফোন নম্বর (না দিলেও চলবে)", phN:"এই নম্বরে ফোন করা আপনার জন্য নিরাপদ হলে তবেই দিন। নম্বর না দিলে টিম ফোন করতে পারবে না।",
-  ms:"কী হয়েছে (না লিখলেও চলবে)", add:"টিমকে জানান", added:"টিমের কাছে পৌঁছেছে।", addBad:"এই তথ্যটুকু যায়নি। আগের সংকেত টিমের কাছে আছে। আবার চাপুন।", shut:"টিম এই সংকেতের কাজ শেষ করেছে।",
+  ms:"কী হয়েছে (না লিখলেও চলবে)", behalf:"আমি অন্য একজনের হয়ে জানাচ্ছি", add:"টিমকে জানান", added:"টিমের কাছে পৌঁছেছে।", addBad:"এই তথ্যটুকু যায়নি। আগের সংকেত টিমের কাছে আছে। আবার চাপুন।", shut:"টিম এই সংকেতের কাজ শেষ করেছে।",
   keep:"বোতামটি ফোনের পর্দায় রাখুন। পরে এক চাপেই খুলবে।", keepB:"পর্দায় রাখুন",
   keepI:"ফোনের পর্দায় রাখতে নিচের শেয়ার চিহ্ন চেপে Add to Home Screen বেছে নিন।", keepM:"ফোনের পর্দায় রাখতে ওপরের ⋮ চিহ্ন চেপে Add to Home screen বেছে নিন।",
   tel:"এখনই বিপদে থাকলে ফোন করুন, টাকা লাগে না", t1:"পুলিশ, অ্যাম্বুলেন্স", t2:"নারী ও শিশু নির্যাতন", t3:"শিশু সহায়তা", at:"WAVE Foundation · EARN প্রকল্প" },
@@ -96,7 +99,7 @@ en:{ lang:"বাংলা", exit:"Leave quickly", h:"Need help? Press the butto
   okH:"Your signal has arrived", okP:"This page will tell you when the central team in Dhaka has seen it.", seenH:"The team has seen your signal", seenP:"The central team is now working on it.",
   simH:"This is how the signal goes", simP:"This is a preview. No signal has left this phone.", sim:"This is a preview. Pressing here alerts nobody.",
   ph:"Phone number (optional)", phN:"Give a number only if it is safe for you to be called on it. Without one, the team cannot phone you.",
-  ms:"What happened (optional)", add:"Tell the team", added:"The team has it.", addBad:"These details did not go. The team still has your first signal. Press again.", shut:"The team has finished with this signal.",
+  ms:"What happened (optional)", behalf:"I am reporting for someone else", add:"Tell the team", added:"The team has it.", addBad:"These details did not go. The team still has your first signal. Press again.", shut:"The team has finished with this signal.",
   keep:"Keep this button on your phone's screen. It then opens with one tap.", keepB:"Add to screen",
   keepI:"To keep it on your phone, press the share icon and choose Add to Home Screen.", keepM:"To keep it on your phone, press ⋮ at the top and choose Add to Home screen.",
   tel:"In danger now? Call, it is free", t1:"Police, ambulance", t2:"Violence against women, children", t3:"Child helpline", at:"WAVE Foundation · EARN Project" }};
@@ -120,7 +123,8 @@ function draw(){
   $("say").textContent = sayKey ? t[sayKey] : ""; $("say").className = sayBad ? "bad" : "";
   $("ask").hidden = state !== "ask"; $("done").hidden = state === "ask";
   $("okH").textContent = view ? t.simH : seen ? t.seenH : t.okH; $("okP").textContent = view ? t.simP : seen ? t.seenP : t.okP;
-  $("phL").textContent = t.ph; $("phN").textContent = t.phN; $("msL").textContent = t.ms; $("add").textContent = t.add;
+  $("phL").textContent = t.ph; $("phN").textContent = t.phN; $("msL").textContent = t.ms;
+  $("bhL").textContent = t.behalf; $("add").textContent = t.add;
   $("addSay").textContent = addKey ? t[addKey] : ""; $("addSay").className = addBad_ ? "bad" : "";
   $("keep").hidden = standalone || kiosk || view || state !== "ask";
   $("keepT").textContent = prompt_ ? t.keep : ios ? t.keepI : t.keepM; $("keepB").hidden = !prompt_; $("keepB").textContent = t.keepB;
@@ -160,7 +164,7 @@ async function send(){
 }
 function reset(){
   clearInterval(watch); clearTimeout(retry); clearTimeout(idle);
-  tok = null; state = "ask"; sayKey = addKey = ""; $("ph").value = $("ms").value = ""; draw(); scrollTo(0, 0);
+  tok = null; state = "ask"; sayKey = addKey = ""; $("ph").value = $("ms").value = ""; $("bh").checked = false; draw(); scrollTo(0, 0);
 }
 function rest(){ if(!kiosk) return; clearTimeout(idle); if(state !== "ask") idle = setTimeout(reset, 60000); }   // a shared phone keeps nothing on screen
 $("go").addEventListener("click", send);
@@ -168,10 +172,10 @@ addEventListener("online", () => { if(state === "ask" && tok) send(); });
 ["pointerdown","keydown"].forEach(e => addEventListener(e, rest));
 $("more").addEventListener("submit", async e => {
   e.preventDefault();
-  const phone = clean($("ph").value).trim(), msg = $("ms").value.trim();
-  if(!phone && !msg) return;
+  const phone = clean($("ph").value).trim(), msg = $("ms").value.trim(), bh = $("bh").checked;
+  if(!phone && !msg && !bh) return;
   $("add").disabled = true;
-  try{ if(!view) await rpc("add_help", { p_token:tok, p_message:msg, p_vltc:"", p_phone:phone }); addKey = "added"; addBad_ = false; $("ph").value = $("ms").value = ""; }
+  try{ if(!view) await rpc("add_help", { p_token:tok, p_message:msg, p_vltc:"", p_phone:phone, p_behalf:bh }); addKey = "added"; addBad_ = false; $("ph").value = $("ms").value = ""; }
   catch(x){ addBad_ = true; addKey = /closed/.test(String(x && x.message)) ? "shut" : "addBad"; }
   $("add").disabled = false; draw();
 });

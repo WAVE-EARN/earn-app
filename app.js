@@ -199,7 +199,14 @@ const S = {
   ladH:"কোন ধাপে কতগুলো", ladS:"প্রতিটি ধাপ পেরোনো VLTC। সবচেয়ে বড় পতনই প্রধান বাধা।",
   vaH:"VLTC যোগ বা হালনাগাদ", vaS:"কোড আগে থাকলে সেটিই হালনাগাদ হবে।",
   vl:{code:"VLTC কোড", up:"উপজেলা", un:"ইউনিয়ন", by:"হালনাগাদ করেছেন", g:"যে ধাপগুলো পেরিয়েছে"},
-  vlistH:"যেগুলো এখনো প্রস্তুত নয়", vlistS:"যে ধাপ বাকি আছে তা পাশে দেখানো হলো। সবচেয়ে পিছিয়ে থাকা আগে।",
+  vlistH:"রেকর্ডকৃত VLTC", vlistS:"যে ধাপ বাকি আছে তা পাশে দেখানো হলো। সবচেয়ে পিছিয়ে থাকা আগে। সম্পাদনা চাপলে উপরের ঘরে উঠে আসবে।",
+  colH:"রেকর্ডকৃত ব্যাচ", colS:"সম্পাদনা চাপলে ব্যাচটি উপরের ঘরে উঠে আসবে, বদলে আবার সংরক্ষণ করুন।",
+  edit:"সম্পাদনা", del:"মুছুন", fresh:"নতুন করে শুরু",
+  onEdit:c=>`“${c}” সম্পাদনা করছেন। বদলে সংরক্ষণ চাপুন।`,
+  cleared:"ঘর ফাঁকা করা হলো।",
+  delAsk:c=>`“${c}” মুছে ফেলা হবে। এটি আর ফেরানো যাবে না। নিশ্চিত?`,
+  deleted:"মুছে ফেলা হয়েছে।", delFail:"মোছা যায়নি। শুধু ব্যবস্থাপনা মুছতে পারেন।",
+  sgEditH:c=>`কেস ${c} সম্পাদনা করছেন`, sgUpd:"কেসটি হালনাগাদ হয়েছে।",
   vlAllReady:"সব রেকর্ডকৃত VLTC পাঁচ ধাপই পেরিয়েছে।",
   /* safeguarding */
   sgWarn:"<b>এই রেজিস্টারে কোনো নাম, পরিচয় বা যোগাযোগের তথ্য রাখা হয় না।</b> ভুক্তভোগীর বিস্তারিত সুরক্ষা ফোকাল পয়েন্টের নিজস্ব সুরক্ষিত ফাইলে থাকে, এই সিস্টেমে নয়। এটি ভুক্তভোগী-কেন্দ্রিক চর্চা।",
@@ -215,6 +222,7 @@ const S = {
   th:{ms:"ডেলিভারেবল", month:"মাস", due:"জমার তারিখ", score:"অর্জন", status:"অবস্থা",
       trade:"Trade", fem:"নারী", pct:"%", code:"কোড", up:"উপজেলা", un:"ইউনিয়ন", gates:"ধাপ", by:"হালনাগাদ", missing:"যা বাকি",
       ref:"নম্বর", cat:"ধরন", sev:"মাত্রা", ack:"সাড়াদান", stat:"অবস্থা"},
+  coTh:"ব্যাচ",
   save:"সংরক্ষণ", saved:"সংরক্ষিত", savefail:"সংরক্ষণ ব্যর্থ", needed:"প্রয়োজনীয় ঘর পূরণ করুন",
   days:n=>n<0?`${Math.abs(n)} দিন পার`:n===0?"আজ":`${n} দিন বাকি`,
   within:"২৪ ঘণ্টার মধ্যে", outside:"২৪ ঘণ্টার পরে", pending:"সাড়া বাকি", hr:" ঘণ্টা",
@@ -307,7 +315,14 @@ const S = {
   ladH:"How far each gate has got", ladS:"VLTCs past each gate. The big drop is the bottleneck.",
   vaH:"Add or update a VLTC", vaS:"An existing code is updated.",
   vl:{code:"VLTC code", up:"Upazila", un:"Union", by:"Updated by", g:"Gates passed"},
-  vlistH:"Not yet ready", vlistS:"The gate still missing is shown beside each. Furthest behind first.",
+  vlistH:"VLTCs recorded", vlistS:"The gate still missing is shown beside each. Furthest behind first. Edit brings one into the form above.",
+  colH:"Batches recorded", colS:"Edit brings a batch into the form above; change it and save again.",
+  edit:"Edit", del:"Delete", fresh:"Start fresh",
+  onEdit:c=>`Editing “${c}”. Change it and press Save.`,
+  cleared:"The form is empty again.",
+  delAsk:c=>`“${c}” will be deleted. This cannot be undone. Are you sure?`,
+  deleted:"Deleted.", delFail:"Could not delete. Only management can delete.",
+  sgEditH:c=>`Editing case ${c}`, sgUpd:"The case has been updated.",
   vlAllReady:"Every VLTC recorded has passed all five gates.",
   sgWarn:"<b>No name, identity or contact detail is stored in this register.</b> Details about anyone involved stay in the safeguarding focal point's own secure file, off this system. That is survivor-centred practice.",
   sgCap:"Acknowledged within 24 hours",
@@ -322,6 +337,7 @@ const S = {
   th:{ms:"Deliverable", month:"Month", due:"Due", score:"Achievement", status:"Status",
       trade:"Trade", fem:"Women", pct:"%", code:"Code", up:"Upazila", un:"Union", gates:"Gates", by:"Updated", missing:"Still missing",
       ref:"Ref", cat:"Category", sev:"Severity", ack:"Response", stat:"Status"},
+  coTh:"Batch",
   save:"Save", saved:"Saved", savefail:"Could not save", needed:"Fill the required fields",
   days:n=>n<0?`${Math.abs(n)} days over`:n===0?"today":`${n} days left`,
   within:"Within 24 hours", outside:"After 24 hours", pending:"Not yet acknowledged", hr:"h",
@@ -656,6 +672,22 @@ function renderEmp(){
     </div>`;
   }).join("");
 
+  // every batch recorded, newest first, each one editable
+  const own = !demo && !publicView;
+  $("t_colH").textContent = t.colH + (rows.length ? ` · ${rows.length}` : "");
+  $("t_colS").textContent = t.colS;
+  const byDate = rows.slice().sort((a,b)=> String(b.updated_at||"").localeCompare(String(a.updated_at||"")));
+  $("coList").innerHTML = rows.length ? `<div class="tbl"><table class="lst"><thead><tr>
+    <th>${esc(t.th.code)}</th><th>${esc(t.th.trade)}</th><th>${esc(t.coTh)}</th>
+    <th class="r">${esc(t.fun.trained)}</th><th class="r hc">${esc(t.fun.placed)}</th><th class="r hc">${esc(t.fun.earning)}</th>${own ? "<th></th>" : ""}</tr></thead><tbody>` +
+    byDate.map(c=>`<tr><td><b>${esc(c.vltc_code||"—")}</b></td><td>${esc(c.trade||"—")}</td><td>${esc(c.batch||"—")}</td>
+      <td class="r">${N((+c.trained_f||0)+(+c.trained_m||0))}</td>
+      <td class="r hc">${N((+c.placed_f||0)+(+c.placed_m||0))}</td>
+      <td class="r hc">${N((+c.earning12_f||0)+(+c.earning12_m||0))}</td>${own ? `<td class="rowact"><button type="button" class="btn bsm" data-co="${esc(String(c.id))}">${esc(t.edit)}</button>${
+        isMgmt ? `<button type="button" class="btn bsm bdel" data-codel="${esc(String(c.id))}">${esc(t.del)}</button>` : ""}</td>` : ""}</tr>`).join("") +
+    `</tbody></table></div>`
+    : `<div class="empty">${esc(t.emNone)}</div>`;
+
   // non-stereotype
   if(!rows.length){ $("emNS").innerHTML = `<div class="empty">${esc(t.emNone)}</div>`; }
   else{
@@ -726,20 +758,22 @@ function renderVl(){
   if(!rows.length){ $("vlLad").innerHTML = `<div class="empty">${esc(t.vlNone)}</div>`; }
   else $("vlLad").innerHTML = funnelHTML(rows);
 
-  const list = rows.filter(v=>passed(v)<5)
+  // every centre recorded, the furthest behind first, each one editable
+  const list = rows.slice()
     .sort((a,b)=> passed(a)-passed(b) || String(a.code).localeCompare(String(b.code)));
+  const own = !demo && !publicView;
   $("t_vlistH").textContent = t.vlistH + (list.length ? ` · ${list.length}` : "");
-  $("vlList").innerHTML = list.length ? `<div class="tbl"><table><thead><tr>
-    <th>${esc(t.th.code)}</th><th>${esc(t.th.up)}</th><th>${esc(t.th.un)}</th>
-    <th class="r">${esc(t.th.gates)}</th><th>${esc(t.th.missing)}</th></tr></thead><tbody>` +
-    list.slice(0,40).map(v=>{
+  $("vlList").innerHTML = list.length ? `<div class="tbl"><table class="lst"><thead><tr>
+    <th>${esc(t.th.code)}</th><th>${esc(t.th.up)}</th><th class="hc">${esc(t.th.un)}</th>
+    <th class="r">${esc(t.th.gates)}</th><th class="hc">${esc(t.th.missing)}</th>${own ? "<th></th>" : ""}</tr></thead><tbody>` +
+    list.map(v=>{
       const miss = GATES.filter(g=>!v[g.k]).map(g=>nm(g)).join(", ");
       return `<tr><td><b>${esc(v.code)}</b></td><td>${esc(v.upazila||"")}</td>
-      <td>${esc(v.union_name||"")}</td><td class="r">${passed(v)}/5</td>
-      <td>${esc(miss)}</td></tr>`;}).join("") +
-    (list.length>40 ? `<tr><td colspan="5" style="color:var(--dim)">+ ${list.length-40}</td></tr>` : "") +
+      <td class="hc">${esc(v.union_name||"")}</td><td class="r">${passed(v)}/5</td>
+      <td class="hc">${esc(miss || "—")}</td>${own ? `<td class="rowact"><button type="button" class="btn bsm" data-vlt="${esc(v.code)}">${esc(t.edit)}</button>${
+        isMgmt ? `<button type="button" class="btn bsm bdel" data-vldel="${esc(v.code)}">${esc(t.del)}</button>` : ""}</td>` : ""}</tr>`;}).join("") +
     `</tbody></table></div>`
-    : `<div class="empty">${esc(t.vlAllReady)}</div>`;
+    : `<div class="empty">${esc(t.vlNone)}</div>`;
 
   $("vlGates").innerHTML = GATES.map(g=>
     `<button type="button" class="gb ${gateDraft[g.k]?"on":""}" data-g="${g.k}">${esc(nm(g))}</button>`).join("");
@@ -760,7 +794,7 @@ function renderSg(){
   $("sgPanel").hidden = !canSg() || demo || publicView;
   if(!canSg()) return;
   $("sgWarn").innerHTML = t.sgWarn;
-  const rows = cases.filter(c=>c.package===pkg);
+  const rows = cases.filter(c=>c.package===pkg), own = !demo && !publicView;
   const ack24 = rows.filter(c=>{ const h = ackHours(c); return h!==null && h<=24; }).length;
   const open  = rows.filter(c=>c.status!=="closed").length;
   const crit  = rows.filter(c=>c.severity==="critical").length;
@@ -777,9 +811,9 @@ function renderSg(){
     {k:t.sgSt.crit,  v:N(crit)}
   ].map(x=>`<div class="st"><div class="k">${esc(x.k)}</div><div class="v">${esc(x.v)}</div></div>`).join("");
 
-  $("sgList").innerHTML = rows.length ? `<div class="tbl"><table><thead><tr>
+  $("sgList").innerHTML = rows.length ? `<div class="tbl"><table class="lst"><thead><tr>
     <th>${esc(t.th.ref)}</th><th>${esc(t.th.cat)}</th><th>${esc(t.th.sev)}</th>
-    <th>${esc(t.th.ack)}</th><th>${esc(t.th.stat)}</th></tr></thead><tbody>` +
+    <th class="hc">${esc(t.th.ack)}</th><th>${esc(t.th.stat)}</th>${own ? "<th></th>" : ""}</tr></thead><tbody>` +
     rows.map(c=>{
       const h = ackHours(c);
       const chip = h===null ? `<span class="chip c-c">${esc(t.pending)}</span>`
@@ -788,7 +822,8 @@ function renderSg(){
       const cat = SG_CAT.find(x=>x.k===c.category), sev = SG_SEV.find(x=>x.k===c.severity),
             st  = SG_ST.find(x=>x.k===c.status);
       return `<tr><td>${esc(c.ref||c.id)}</td><td>${esc(cat?nm(cat):c.category)}</td>
-        <td>${esc(sev?nm(sev):c.severity)}</td><td>${chip}</td><td>${esc(st?nm(st):c.status)}</td></tr>`;
+        <td>${esc(sev?nm(sev):c.severity)}</td><td class="hc">${chip}</td><td>${esc(st?nm(st):c.status)}</td>${
+        own ? `<td class="rowact"><button type="button" class="btn bsm" data-sg="${esc(String(c.id))}">${esc(t.edit)}</button></td>` : ""}</tr>`;
     }).join("") + `</tbody></table></div>`
     : `<div class="empty">${esc(t.sgNone)}</div>`;
 }
@@ -856,6 +891,62 @@ $("vlSave").addEventListener("click", async ()=>{
     await load(); say(m, true, t.vlNext); $("vl_code").focus();
   }catch(e){ say(m,false,t.savefail); }
 });
+/* Editing: a row from a list comes back into the form above, so a record is
+   corrected rather than entered twice. Only management may delete, and only
+   after saying yes. */
+function editVltc(code){
+  const v = vltcs.find(x => x.code === code); if(!v) return;
+  $("vl_code").value = v.code; $("vl_up").value = v.upazila || ""; $("vl_un").value = v.union_name || "";
+  if(v.updated_by) $("vl_by").value = v.updated_by;
+  gateDraft = {}; GATES.forEach(g => gateDraft[g.k] = !!v[g.k]); vlFor = v.code;
+  renderVl(); say($("vlMsg"), true, T().onEdit(v.code));
+  $("vlPanel").scrollIntoView({ behavior:"smooth", block:"start" });
+}
+function editCohort(id){
+  const c = cohorts.find(x => String(x.id) === String(id)); if(!c) return;
+  $("co_up").value = c.upazila || ""; $("co_code").value = c.vltc_code || "";
+  $("co_trade").value = c.trade || ""; $("co_batch").value = c.batch || "";
+  $("co_ns").checked = !!c.non_stereo;
+  $("co_end").value = c.end_date ? String(c.end_date).slice(0, 10) : "";
+  [["co_tf","trained_f"],["co_tm","trained_m"],["co_pf","placed_f"],
+   ["co_pm","placed_m"],["co_ef","earning12_f"],["co_em","earning12_m"]]
+    .forEach(([i, k]) => $(i).value = Number(c[k]) || 0);
+  if(c.updated_by) $("co_by").value = c.updated_by;
+  say($("coMsg"), true, T().onEdit([c.vltc_code, c.trade, c.batch].filter(Boolean).join(" · ")));
+  $("coPanel").scrollIntoView({ behavior:"smooth", block:"start" });
+}
+async function removeRow(table, col, val, label, m){
+  const t = T();
+  if(!confirm(t.delAsk(label))) return;
+  // ask for the removed row back: the rules can refuse quietly, and
+  // "deleted" must never be shown for something that is still there
+  const { data, error } = await sb.from(table).delete().eq(col, val).select();
+  if(error || !data || !data.length){ say(m, false, t.delFail); return; }
+  await load(); say(m, true, t.deleted);
+}
+$("vlList").addEventListener("click", e => {
+  const ed = e.target.closest("[data-vlt]"), rm = e.target.closest("[data-vldel]");
+  if(ed) editVltc(ed.dataset.vlt);
+  else if(rm) removeRow("vltc", "code", rm.dataset.vldel, rm.dataset.vldel, $("vlMsg"));
+});
+$("coList").addEventListener("click", e => {
+  const ed = e.target.closest("[data-co]"), rm = e.target.closest("[data-codel]");
+  if(ed) editCohort(ed.dataset.co);
+  else if(rm){
+    const c = cohorts.find(x => String(x.id) === String(rm.dataset.codel));
+    removeRow("cohort", "id", rm.dataset.codel,
+      c ? [c.vltc_code, c.trade, c.batch].filter(Boolean).join(" · ") : "—", $("coMsg"));
+  }
+});
+$("vlFresh").addEventListener("click", ()=>{
+  ["vl_code","vl_up","vl_un"].forEach(i => $(i).value = "");
+  gateDraft = {}; vlFor = ""; renderVl(); say($("vlMsg"), true, T().cleared); $("vl_code").focus();
+});
+$("coFresh").addEventListener("click", ()=>{
+  ["co_code","co_trade","co_batch","co_end","co_tf","co_tm","co_pf","co_pm","co_ef","co_em"].forEach(i => $(i).value = "");
+  $("co_ns").checked = false; say($("coMsg"), true, T().cleared); $("co_code").focus();
+});
+
 $("vl_code").addEventListener("change", ()=>{
   const code = vcode($("vl_code").value);
   const v = vltcs.find(x=>x.code===code);
@@ -869,23 +960,53 @@ $("vl_code").addEventListener("change", ()=>{
   }
 });
 
+let sgFor = null;                                   // the case being corrected, if any
+const localTime = iso => { const d = new Date(iso); return isNaN(d) ? "" :
+  new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16); };
+function editCase(id){
+  const c = cases.find(x => String(x.id) === String(id)); if(!c) return;
+  sgFor = c.id;
+  $("sg_cat").value = c.category || ""; $("sg_sev").value = c.severity || "";
+  $("sg_ch").value = c.channel || ""; $("sg_st").value = c.status || "";
+  $("sg_up").value = c.upazila || ""; $("sg_foc").value = c.focal || ""; $("sg_note").value = c.note || "";
+  $("sg_rep").value = c.reported_at ? localTime(c.reported_at) : "";
+  $("sg_ack").value = c.acknowledged_at ? localTime(c.acknowledged_at) : "";
+  $("sgFor").textContent = T().sgEditH(c.ref || c.id); $("sgFor").hidden = false;
+  say($("sgMsg"), true, T().onEdit(c.ref || c.id));
+  $("sgPanel").scrollIntoView({ behavior:"smooth", block:"start" });
+}
+function sgClear(){
+  sgFor = null; $("sgFor").hidden = true;
+  ["sg_up","sg_rep","sg_ack","sg_foc","sg_note"].forEach(i => $(i).value = "");
+}
+$("sgList").addEventListener("click", e => {
+  const ed = e.target.closest("[data-sg]"); if(ed) editCase(ed.dataset.sg);
+});
+$("sgFresh").addEventListener("click", ()=>{ sgClear(); say($("sgMsg"), true, T().cleared); });
 $("sgSave").addEventListener("click", async ()=>{
   const t = T(), m = $("sgMsg");
   if(!$("sg_rep").value){ say(m,false,t.needed); return; }
   try{
-    const yr = new Date($("sg_rep").value).getFullYear();
-    const seq = String(1 + Math.max(0, ...cases.map(c => {
-      const x = /^WAVE-SG-(\d+)-(\d+)$/.exec(c.ref || ""); return x && +x[1] === yr ? +x[2] : 0; }))).padStart(3,"0");
-    const {error} = await sb.from("safeguard").insert({
-      ref:`WAVE-SG-${yr}-${seq}`, package:pkg,
+    const row = {
+      package:pkg,
       upazila:$("sg_up").value.trim(), category:$("sg_cat").value,
       severity:$("sg_sev").value, channel:$("sg_ch").value,
       reported_at:new Date($("sg_rep").value).toISOString(),
       acknowledged_at:$("sg_ack").value ? new Date($("sg_ack").value).toISOString() : null,
       status:$("sg_st").value, focal:$("sg_foc").value.trim(), note:$("sg_note").value.trim()
-    });
+    };
+    if(sgFor){                                        // a correction keeps the case number
+      const {data, error} = await sb.from("safeguard").update(row).eq("id", sgFor).select();
+      if(error) throw error;
+      if(!data || !data.length) throw new Error("not changed");
+      sgClear(); await load(); say(m,true,t.sgUpd); return;
+    }
+    const yr = new Date($("sg_rep").value).getFullYear();
+    const seq = String(1 + Math.max(0, ...cases.map(c => {
+      const x = /^WAVE-SG-(\d+)-(\d+)$/.exec(c.ref || ""); return x && +x[1] === yr ? +x[2] : 0; }))).padStart(3,"0");
+    const {error} = await sb.from("safeguard").insert(Object.assign({ ref:`WAVE-SG-${yr}-${seq}` }, row));
     if(error) throw error;
-    ["sg_up","sg_rep","sg_ack","sg_foc","sg_note"].forEach(i=>$(i).value="");
+    sgClear();
     await load(); say(m,true,t.saved);
   }catch(e){ say(m,false,t.savefail); }
 });
@@ -1422,7 +1543,7 @@ const H = {
   cd:n=>`${n} সেকেন্ডে সংকেত যাবে`, cancel:"ভুলে চেপেছি, বাতিল", sending:"সংকেত যাচ্ছে…",
   addH:"আরও কিছু জানাতে চান?", addS:"দিতেই হবে এমন নয়। দিলে টিম তাড়াতাড়ি আপনার কাছে পৌঁছাতে পারবে।",
   phL:"ফোন নম্বর", phN:"এই নম্বরে ফোন করা আপনার জন্য নিরাপদ হলে তবেই দিন। নম্বর না দিলে টিম আপনাকে ফোন করতে পারবে না।",
-  vL:"VLTC কোড", msgL:"কী হয়েছে, নিজের কথায়", add:"টিমকে জানান", added:"টিমের কাছে পৌঁছেছে।", addBad:"এই তথ্যটুকু যায়নি। আগের সংকেত টিমের কাছে আছে। ইন্টারনেট দেখে আবার চাপুন।", shut:"টিম এই বার্তার কাজ শেষ করেছে। আবার সাহায্য দরকার হলে নতুন করে NEED HELP চাপুন।",
+  vL:"VLTC কোড", msgL:"কী হয়েছে, নিজের কথায়", behalf:"আমি অন্য একজনের হয়ে জানাচ্ছি", add:"টিমকে জানান", added:"টিমের কাছে পৌঁছেছে।", addBad:"এই তথ্যটুকু যায়নি। আগের সংকেত টিমের কাছে আছে। ইন্টারনেট দেখে আবার চাপুন।", shut:"টিম এই বার্তার কাজ শেষ করেছে। আবার সাহায্য দরকার হলে নতুন করে NEED HELP চাপুন।",
   who:"সংকেত যায় শুধু ঢাকার কেন্দ্রীয় টিম ও জেন্ডার ফোকালের কাছে। আর কেউ দেখতে পারেন না।",
   hot:"এখনই বিপদে থাকলে ফোন করুন। নম্বরগুলোতে ফোন করতে টাকা লাগে না।",
   n999:"পুলিশ, অ্যাম্বুলেন্স", n109:"নারী ও শিশু নির্যাতন", n1098:"শিশু সহায়তা",
@@ -1435,6 +1556,7 @@ const H = {
   simBar:"<b>এটি প্রদর্শনী।</b> এখান থেকে পাঠানো বার্তা কারও কাছে যায় না। সত্যি সাহায্য দরকার হলে ১০৯ বা ৯৯৯ নম্বরে ফোন করুন।",
   simH:"এভাবেই সংকেত যাবে", simOk:"এখান থেকে সংকেত কোথাও যায়নি। আসল অ্যাপে এটি টিমের ফোনে অ্যালার্ট হয়ে পৌঁছাত।", simGo:"টিম কী দেখবে, দেখুন",
   /* team side */
+  behalfC:"অন্য একজনের হয়ে",
   inH:"NEED HELP বার্তা", inS:"সবার আগে এগুলো দেখুন। “দেখেছি” চাপলে প্রেরক তাঁর ফোনে জানতে পারবেন।",
   inNone:"কোনো বার্তা অপেক্ষায় নেই।", inOld:n=>`আগে নিষ্পত্তি হয়েছে ${n}টি।`,
   st:{new:"নতুন", seen:"দেখা হয়েছে", referred:"রেফার করা হয়েছে", closed:"নিষ্পত্তি"},
@@ -1463,8 +1585,14 @@ const H = {
   w3:"দেয়ালের QR পোস্টার", w3s:"যাঁরা স্ক্যান করতে পারেন, তাঁদের জন্য। স্ক্যান করলেও একই লাল বোতাম খোলে।", cpd:"লিংক কপি হয়েছে।",
   waT:"সাহায্য দরকার হলে এই লিংক খুলে লাল NEED HELP বোতামটি চাপুন। সংকেত সঙ্গে সঙ্গে WAVE-এর ঢাকার কেন্দ্রীয় টিমের কাছে যাবে। নাম লাগবে না, কিছু লিখতেও হবে না।",
   qrL:"VLTC কোড", qrB:"পোস্টার দেখুন", qrP:"ছাপুন", qrBad:"কোডটি S12 বা C45-এর মতো লিখুন।",
-  poH:"সাহায্য দরকার?", poP:"ফোনের ক্যামেরা দিয়ে কোডটি স্ক্যান করুন। তারপর চাপুন", poQ:"নাম লাগবে না। বার্তা যাবে WAVE-এর কেন্দ্রীয় টিম ও জেন্ডার ফোকালের কাছে।",
-  poE:"এখনই বিপদে থাকলে ফোন করুন ১০৯ বা ৯৯৯",
+  poH:"সাহায্য দরকার?", poS:"যেভাবে পারেন, যেকোনো একভাবে জানান",
+  po1:"স্মার্টফোন থাকলে", po1s:"ক্যামেরা দিয়ে কোডটি স্ক্যান করুন, তারপর লাল বোতামে চাপ দিন।",
+  po2:"স্মার্টফোন না থাকলে", po2s:"VLTC-র ফোন বা প্রশিক্ষকের ফোন থেকে একই কাজ করা যায়। কাউকে বলতে না চাইলে নিচের নম্বরে ফোন করুন।",
+  po3:"যেকোনো ফোন থেকে ফোন করুন", po3s:"ফোন করতে টাকা লাগে না। দিনরাত ২৪ ঘণ্টা খোলা।",
+  poW:"WAVE জেন্ডার ফোকাল", poN:"১০৯ · নারী ও শিশু নির্যাতন প্রতিরোধ",
+  poQ:"নাম লাগবে না, কিছু লিখতেও হবে না। খবর যায় শুধু WAVE-এর ঢাকার কেন্দ্রীয় টিম ও জেন্ডার ফোকালের কাছে।",
+  poE:"এখনই বিপদে থাকলে ৯৯৯",
+  poPh:"পোস্টারে যে নম্বর ছাপা হবে", poPhN:"জেন্ডার ফোকাল বা WAVE অফিসের নম্বর। যিনি ফোন ধরবেন তিনি যেন জানেন। খালি রাখলে শুধু ১০৯ ছাপা হবে।",
   chH:"ফোনে অ্যালার্ট চালু করুন", chS:"অ্যাপ বন্ধ থাকলেও নতুন বার্তা এলে ফোন বেজে উঠবে। টিমের প্রত্যেকে নিজের ফোনে একবার করবেন।",
   ch:["Play Store বা App Store থেকে <b>ntfy</b> অ্যাপটি নামান। এটি বিনামূল্যে পাওয়া যায়।","অ্যাপে <b>+</b> চেপে নিচের নামটি হুবহু বসিয়ে <b>Subscribe</b> করুন।","নিচের বোতাম দিয়ে একটি পরীক্ষামূলক বার্তা পাঠিয়ে দেখুন ফোন বাজে কি না।"],
   chN:"এই নামটি পাসওয়ার্ডের মতো। শুধু সুরক্ষা টিমকে দেবেন। অ্যালার্টে বার্তার লেখা, জায়গা বা ফোন নম্বর থাকে না।",
@@ -1479,7 +1607,7 @@ const H = {
   cd:n=>`Signal goes in ${n} s`, cancel:"Pressed by mistake, cancel", sending:"Sending the signal…",
   addH:"Want to tell us more?", addS:"You do not have to. It helps the team reach you sooner.",
   phL:"Phone number", phN:"Give a number only if it is safe for you to be called on it. Without one, the team cannot phone you.",
-  vL:"VLTC code", msgL:"What happened, in your own words", add:"Tell the team", added:"The team has it.", addBad:"These details did not go. The team still has your first signal. Check the internet and press again.", shut:"The team has finished with this message. If you need help again, press NEED HELP again.",
+  vL:"VLTC code", msgL:"What happened, in your own words", behalf:"I am reporting for someone else", add:"Tell the team", added:"The team has it.", addBad:"These details did not go. The team still has your first signal. Check the internet and press again.", shut:"The team has finished with this message. If you need help again, press NEED HELP again.",
   who:"The signal reaches only the central team in Dhaka and the gender focal point. Nobody else can see it.",
   hot:"In danger right now? Call. These numbers are free.",
   n999:"Police, ambulance", n109:"Violence against women and children", n1098:"Child helpline",
@@ -1491,6 +1619,7 @@ const H = {
   exit:"Leave quickly", back:"Back",
   simBar:"<b>This is a demonstration.</b> Messages sent here reach nobody. If you really need help, call 109 or 999.",
   simH:"This is how a message goes", simOk:"Here it went nowhere. In the real app it would ring the team's phones.", simGo:"See what the team sees",
+  behalfC:"For someone else",
   inH:"NEED HELP messages", inS:"Read these first. The sender's phone shows it when you press “I have read this”.",
   inNone:"No message is waiting.", inOld:n=>`${n} closed earlier.`,
   st:{new:"New", seen:"Read", referred:"Referred", closed:"Closed"},
@@ -1519,8 +1648,14 @@ const H = {
   w3:"QR poster for the wall", w3s:"For those who can scan. It opens the same red button.", cpd:"Link copied.",
   waT:"If you need help, open this link and press the red NEED HELP button. The signal goes at once to WAVE's central team in Dhaka. No name and no writing needed.",
   qrL:"VLTC code", qrB:"Show poster", qrP:"Print", qrBad:"Write the code like S12 or C45.",
-  poH:"Do you need help?", poP:"Scan this code with a phone camera. Then press", poQ:"No name needed. It goes to WAVE's central team and the gender focal point.",
-  poE:"In danger right now? Call 109 or 999",
+  poH:"Do you need help?", poS:"Use whichever of these you can",
+  po1:"If you have a smartphone", po1s:"Scan this code with the camera, then press the red button.",
+  po2:"If you have no smartphone", po2s:"The VLTC's phone or a trainer's phone does the same. If you would rather not tell anyone, call the number below.",
+  po3:"Call from any phone", po3s:"Calls are free. Open day and night.",
+  poW:"WAVE gender focal point", poN:"109 · violence against women and children",
+  poQ:"No name is needed and nothing has to be written. It reaches only WAVE's central team in Dhaka and the gender focal point.",
+  poE:"In danger right now? 999",
+  poPh:"Number to print on the poster", poPhN:"The gender focal point's or WAVE office number. Whoever answers should know about it. Left empty, only 109 is printed.",
   chH:"Turn on phone alerts", chS:"A phone rings for every new message even when this app is closed. Each team member does this once on their own phone.",
   ch:["Install the free <b>ntfy</b> app from the Play Store or App Store.","In the app press <b>+</b>, enter the name below exactly, and <b>Subscribe</b>.","Send a test message with the button below and check that the phone rings."],
   chN:"This name works like a password. Share it only with the safeguarding team. The alert never contains the message, the place or a phone number.",
@@ -1553,7 +1688,7 @@ let countT = null, sentStatus = "new", helpCode = "";
 function openHelp(code, only, auto){
   helpOnly = !!only; helpCode = vcode(code || "");
   if(only){ document.title = "WAVE"; $("login").hidden = true; }
-  $("hpV").value = helpCode; $("hpMsg").value = ""; $("hpPhone").value = "";
+  $("hpV").value = helpCode; $("hpMsg").value = ""; $("hpPhone").value = ""; $("hpBehalf").checked = false;
   $("hpErr").textContent = ""; $("hpAddMsg").textContent = "";
   $("hpForm").hidden = false; $("hpDone").hidden = true; $("hpAdd").hidden = true;
   helpTok = null; clearInterval(helpTimer); stopCount();
@@ -1575,7 +1710,7 @@ function closeHelp(){
 function drawHelp(){
   const t = HT();
   [["hpH","h"],["hpP","p"],["hpCancel","cancel"],["hpAddH","addH"],["hpAddS","addS"],["hpMsgL","msgL"],["hpVL","vL"],["hpPhL","phL"],["hpPhN","phN"],
-   ["hpAddB","add"],["hpWho","who"],["hpHot","hot"],["hp999","n999"],["hp109","n109"],["hp1098","n1098"],["hpExit","exit"],["hpBack","back"],["hpRefL","ref"],["hpGo","simGo"]]
+   ["hpAddB","add"],["hpBehalfL","behalf"],["hpWho","who"],["hpHot","hot"],["hp999","n999"],["hp109","n109"],["hp1098","n1098"],["hpExit","exit"],["hpBack","back"],["hpRefL","ref"],["hpGo","simGo"]]
     .forEach(([id,k]) => $(id).textContent = t[k]);
   $("hpLang").textContent = T().lang;
   $("hpBack").hidden = helpOnly;
@@ -1616,12 +1751,14 @@ async function sendHelp(){
   $("hpSend").disabled = false; $("hpCount").textContent = "";
 }
 async function addDetails(){
-  const t = HT(), d = { p_token:helpTok, p_message:$("hpMsg").value.trim(), p_vltc:vcode($("hpV").value), p_phone:enDigits($("hpPhone").value).trim() };
-  if(!d.p_message && !d.p_vltc && !d.p_phone) return;
+  const t = HT(), d = { p_token:helpTok, p_message:$("hpMsg").value.trim(), p_vltc:vcode($("hpV").value),
+                        p_phone:enDigits($("hpPhone").value).trim(), p_behalf:$("hpBehalf").checked };
+  if(!d.p_message && !d.p_vltc && !d.p_phone && !d.p_behalf) return;
   $("hpAddB").disabled = true;
   try{
     if(publicView){
       const r = demoHelp().find(x => x.id === helpTok), v = vltcs.find(x => x.code === d.p_vltc);
+      r.on_behalf = d.p_behalf;
       if(d.p_message) r.message = d.p_message;
       if(d.p_phone) r.phone = d.p_phone;
       if(d.p_vltc){ r.vltc_code = d.p_vltc; r.package = pkgOf(d.p_vltc); r.upazila = v ? v.upazila : null; r.union_name = v ? v.union_name : null; }
@@ -1657,6 +1794,7 @@ function renderInbox(){
     const place = [r.vltc_code, u ? upzName(u) : r.upazila, r.union_name].filter(Boolean).join(" · ");
     return `<article class="hreq ${r.status}">
       <div class="hreqt"><b>${esc(r.ref)}</b><span class="chip ${r.status === "new" ? "c-c" : "c-w"}">${esc(t.st[r.status])}</span>
+        ${r.on_behalf ? `<span class="chip c-w">${esc(t.behalfC)}</span>` : ""}
         ${r.detail_at && r.seen_at && r.detail_at > r.seen_at ? `<span class="chip c-c">${esc(t.more)}</span>` : ""}
         <span class="hago ${r.status === "new" && m >= 1440 ? "t-c" : ""}">${esc(t.ago(m))}</span></div>
       <p class="hmsg">${esc(r.message)}</p>
@@ -1724,6 +1862,7 @@ function qrReady(){
 }
 /* The same red button, handed over three ways: a link for her own phone,
    a link for a phone shared at the VLTC, and the wall poster. */
+let phoneLoaded = false;
 function helpLink(shared){
   const code = vcode($("qrCode").value);
   if(!pkgOf(code)){ say($("qrMsg"), false, HT().qrBad); $("qrCode").focus(); return ""; }
@@ -1744,10 +1883,20 @@ async function makePoster(){
   const n = q.getModuleCount(); let d = "";
   for(let y = 0; y < n; y++) for(let x = 0; x < n; x++) if(q.isDark(y, x)) d += `M${x + 4} ${y + 4}h1v1h-1z`;
   const v = vltcs.find(x => x.code === code), where = v && !demo ? [v.union_name, v.upazila].filter(Boolean).join(", ") : "";
+  // Three ways in, because many women at a VLTC have no smartphone of their own
+  const ph = $("qrPhone").value.trim();
+  try{ localStorage.setItem("earn_help_phone", ph); }catch(e){}
   $("poster").innerHTML = `<div class="plogos"><img src="${BRAND.wave}" alt="${LOGO_ALT.wave}"><img src="${BRAND.earn}" alt="${LOGO_ALT.earn}"><img src="${BRAND.dyd}" alt="${LOGO_ALT.dyd}"></div>
-    <h2>${esc(t.poH)}</h2>
-    <svg viewBox="0 0 ${n + 8} ${n + 8}" role="img" aria-label="QR ${esc(code)}" shape-rendering="crispEdges"><rect width="${n + 8}" height="${n + 8}" fill="#fff"/><path d="${d}" fill="#000"/></svg>
-    <p>${esc(t.poP)}</p><strong>NEED HELP</strong><p class="psm">${esc(t.poQ)}</p><p class="pem">${esc(t.poE)}</p>
+    <h2>${esc(t.poH)}</h2><p class="psub">${esc(t.poS)}</p>
+    <div class="pway"><span class="pn">১</span><div><b>${esc(t.po1)}</b>
+      <svg viewBox="0 0 ${n + 8} ${n + 8}" role="img" aria-label="QR ${esc(code)}" shape-rendering="crispEdges"><rect width="${n + 8}" height="${n + 8}" fill="#fff"/><path d="${d}" fill="#000"/></svg>
+      <p>${esc(t.po1s)}</p><strong>সাহায্য চাই</strong></div></div>
+    <div class="pway"><span class="pn">২</span><div><b>${esc(t.po2)}</b><p>${esc(t.po2s)}</p></div></div>
+    <div class="pway"><span class="pn">৩</span><div><b>${esc(t.po3)}</b>
+      ${ph ? `<em class="ptel">${esc(ph)}</em><p class="pwho">${esc(t.poW)}</p>` : ""}
+      <em class="ptel">১০৯</em><p class="pwho">${esc(t.poN)}</p>
+      <p>${esc(t.po3s)}</p></div></div>
+    <p class="psm">${esc(t.poQ)}</p><p class="pem">${esc(t.poE)}</p>
     <p class="pcode">VLTC ${esc(code)}${where ? " · " + esc(where) : ""}</p>`;
   $("poster").hidden = false; $("qrPrint").hidden = false;
 }
@@ -1759,8 +1908,11 @@ function printPoster(){
 function renderSgTools(){
   const t = HT(), real = !demo && !publicView;
   $("t_qrH").textContent = t.qrH; $("t_qrS").textContent = t.qrS; $("l_qr").textContent = t.qrL;
+  $("l_qrPhone").textContent = t.poPh; $("qrPhoneN").textContent = t.poPhN;
   [["t_w1","w1"],["t_w1s","w1s"],["t_w2","w2"],["t_w2s","w2s"],["t_w3","w3"],["t_w3s","w3s"],["waBtn","wa"],["cpBtn","cp"],["opBtn","op"],["cpBtn2","cp"],["opBtn2","op"]].forEach(([i, k]) => $(i).textContent = t[k]);
   $("qrBtn").textContent = t.qrB; $("qrPrint").textContent = t.qrP;
+  if(!phoneLoaded){ phoneLoaded = true;
+    try{ $("qrPhone").value = localStorage.getItem("earn_help_phone") || ""; }catch(e){} }
   $("chPanel").hidden = !(real && isHelp);
   $("ppPanel").hidden = !(real && isMgmt);
   if(real && isHelp){
@@ -1909,6 +2061,7 @@ function applyLang(){
   };
   Object.entries(L).forEach(([id,[g,k]])=>{ const el=$(id); if(el) el.textContent = t[g][k]; });
   ["edSave","coSave","vlSave","sgSave"].forEach(id=> $(id).textContent = t.save);
+  ["vlFresh","coFresh","sgFresh"].forEach(id=> $(id).textContent = t.fresh);
   $("mapBack").textContent = t.mBack;
   $("msBack").textContent = t.msBack;
   $("foot").innerHTML = t.foot.replace("{V}", VERSION);

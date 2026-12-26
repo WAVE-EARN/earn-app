@@ -24,8 +24,15 @@ No name is asked. The words and phone number are erased when the message is clos
 The case register holds no names, identities or contact details.
 It does not replace emergency services: 999, 109, 1098.
 
-Three ways in, all without a login: a one-button page kept on her own phone (`help.html?v=S12`),
-the same page on a phone shared at the VLTC (`&k=1`), and a QR poster.
+The button reads সাহায্য চাই / NEED HELP. Three ways in, none needing a login:
+a one-button page kept on her own phone (`help.html?v=S12`), the same page on a phone
+shared at the VLTC (`&k=1`), and a QR poster. The poster also carries a phone number to
+call, for anyone with no smartphone, and 109. Anyone may raise a signal for another woman;
+the team sees that it came on her behalf.
+
+Every record can be corrected: a VLTC, a batch or a safeguarding case opens back into its
+form from the list below it. Only management can delete a VLTC or a batch; the safeguarding
+register and NEED HELP messages are corrected, never deleted.
 
 ## Release 3.0
 

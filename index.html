@@ -120,10 +120,13 @@ button,input,select,textarea{font:inherit;color:inherit}
 .hpin{text-align:center}.hpin .f,.hot p{text-align:left}
 .hpsend{display:block;width:204px;height:204px;margin:26px auto 14px;border:0;border-radius:50%;background:var(--sos);color:#fff;font-family:var(--disp);
   font-weight:700;font-size:38px;line-height:1.08;letter-spacing:.01em;cursor:pointer;box-shadow:0 0 0 12px color-mix(in srgb,var(--sos) 24%,transparent)}
+.hpsend b{display:block}.hpsend i{display:block;font-style:normal;font-size:.44em;letter-spacing:.06em;margin-top:.2em;opacity:.92}
+.sos b{display:block}.sos i{display:block;font-style:normal;font-size:.72em;letter-spacing:.04em;opacity:.9;margin-top:1px}
 .hpsend:active{transform:scale(.97)}.hpsend:disabled{opacity:.6}
 .hpcount{min-height:27px;margin:20px 0 8px;font-size:18px;font-weight:600}
 .hpcancel{font-size:15px;padding:11px 20px}
-#hpAdd{margin-top:22px;text-align:left}#hpAdd h2{font-size:19px}#hpAdd>p{margin:4px 0 15px;color:var(--dim);font-size:14.5px;line-height:1.5}
+#hpAdd{margin-top:22px;text-align:left}#hpAdd h2{font-size:19px}.chk{display:flex;gap:9px;align-items:center;margin:2px 0 15px;font-size:14.5px}.chk input{width:auto;flex:0 0 auto;transform:scale(1.25)}
+#hpAdd>p{margin:4px 0 15px;color:var(--dim);font-size:14.5px;line-height:1.5}
 .poli{display:grid;gap:18px 26px;margin-top:4px}@media(min-width:820px){.poli{grid-template-columns:repeat(3,1fr)}}
 .poli h3{font-size:15px;padding-bottom:7px;border-bottom:2px solid var(--accent);margin-bottom:9px}
 .poli dl{margin:0}.poli dt{font-weight:600;font-size:14px;margin-top:9px}.poli dd{margin:1px 0 0;font-size:14px;line-height:1.6;color:var(--dim)}
@@ -151,8 +154,20 @@ button,input,select,textarea{font:inherit;color:inherit}
 #poster{margin:16px auto 0;max-width:400px;background:#fff;color:#111;border:1px solid var(--line);border-radius:10px;padding:26px 24px;text-align:center}
 #poster h2{border:0;padding:0;font-size:29px;font-weight:700;color:#111}
 #poster svg{width:62%;margin:12px auto 8px;display:block}
-#poster p{margin:5px 0;font-size:15px;line-height:1.5}#poster strong{display:block;font-family:var(--disp);font-size:34px;color:#c62829;line-height:1.15}
+#poster p{margin:5px 0;font-size:15px;line-height:1.5}#poster strong{display:block;font-family:var(--disp);font-size:30px;color:#c62829;line-height:1.15;margin-top:4px}
+#poster .psub{color:#444;font-size:15px;margin-bottom:14px}
+#poster .pway{display:flex;gap:11px;text-align:left;border-top:1px solid #d7d7d7;padding:12px 0}
+#poster .pn{flex:0 0 27px;height:27px;border-radius:50%;background:#111;color:#fff;font-family:var(--disp);font-weight:700;display:grid;place-items:center;font-size:15px}
+#poster .pway>div{flex:1}#poster .pway b{font-family:var(--disp);font-size:17px;display:block;margin-bottom:3px}
+#poster .pway p{font-size:14px;color:#333;margin:3px 0}
+#poster .ptel{display:block;font-style:normal;font-family:var(--disp);font-weight:700;font-size:31px;color:#111;line-height:1.2;margin-top:7px}
+#poster .pwho{font-size:12.5px;color:#555;margin:0 0 3px}
 #poster .psm{font-size:13px;color:#444}#poster .pem{font-weight:700;margin-top:13px}#poster .pcode{font-size:12.5px;color:#555}
+.rowact{white-space:nowrap;text-align:right}
+@media(max-width:700px){table.lst{min-width:0}table.lst .hc{display:none}table.lst th,table.lst td{padding:8px 6px}.bsm{margin-left:4px;padding:5px 9px}}
+.bsm{padding:4px 10px;font-size:12.5px;margin-left:6px}
+.bdel:hover{border-color:var(--sos);color:var(--sos)}
+.editing{border:1px solid var(--accent);border-radius:8px;padding:7px 11px;margin-bottom:13px;font-size:13.5px;font-weight:600;color:var(--accent)}
 .qrtop{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}.qrtop .msg{margin:0 0 10px}
 .ways{display:grid;gap:18px 26px;margin-top:18px}@media(min-width:820px){.ways{grid-template-columns:repeat(3,1fr)}}
 .ways section{display:flex;flex-direction:column;border-top:2px solid var(--accent);padding-top:10px}.ways h3{font-size:15px}
@@ -244,9 +259,16 @@ button,input,select,textarea{font:inherit;color:inherit}
   body.posterprint #app>*:not(.wrap),body.posterprint .wrap>*:not(#v-sg),body.posterprint #v-sg>*:not(#qrPanel),body.posterprint #qrPanel>*:not(#poster){display:none!important}
   body.posterprint #qrPanel{border:0;padding:0;background:#fff}body.posterprint .plogos{padding:0 6px}
   body.posterprint #poster{border:0;max-width:none;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  body.posterprint #poster h2{font-size:52px}body.posterprint #poster svg{width:105mm}
-  body.posterprint #poster p{font-size:23px}body.posterprint #poster strong{font-size:66px}
-  body.posterprint #poster .psm{font-size:19px}body.posterprint #poster .pcode{font-size:17px}body.posterprint .plogos img{height:54px}body.posterprint .plogos img:nth-child(2){height:96px}
+  body.posterprint #poster h2{font-size:40px}body.posterprint #poster svg{width:54mm;margin:5px 0}
+  body.posterprint #poster p{font-size:16px}body.posterprint #poster strong{font-size:31px;margin-top:2px}
+  body.posterprint #poster .psub{font-size:19px;margin-bottom:9px}
+  body.posterprint #poster .pway{padding:9px 0;gap:13px}
+  body.posterprint #poster .pway b{font-size:23px}body.posterprint #poster .pway p{font-size:16px;margin:2px 0}
+  body.posterprint #poster .pn{flex-basis:33px;height:33px;font-size:19px}
+  body.posterprint #poster .ptel{font-size:42px;margin-top:4px}body.posterprint #poster .pwho{font-size:14px}
+  body.posterprint .plogos{margin-bottom:12px}
+  body.posterprint #poster .psm{font-size:15px;margin-top:9px}body.posterprint #poster .pem{font-size:21px}
+  body.posterprint #poster .pcode{font-size:14px}body.posterprint .plogos img{height:44px}body.posterprint .plogos img:nth-child(2){height:74px}
   #foot{display:none}#rep .stats{grid-template-columns:repeat(3,1fr)}
   a[href]::after{content:""}
 }
@@ -369,7 +391,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
       <button class="btn pri" type="submit" id="lgBtn">Sign in</button>
     </form>
     <div class="msg" id="lgMsg"></div>
-    <button class="sos big" type="button">NEED HELP</button>
+    <button class="sos big" type="button"><b>সাহায্য চাই</b><i>NEED HELP</i></button>
     <button class="vidcard" type="button"><span class="vidthumb"></span><span><span class="vidh">—</span><span class="vids">—</span></span></button>
     <div style="margin-top:14px;text-align:center"><button class="tag" id="lgLang" type="button">English</button></div>
     <div id="lgDiag" style="margin-top:12px;font-size:11px;color:var(--dim);text-align:center;word-break:break-word"></div>
@@ -384,7 +406,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
   <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="var(--onacc)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 15c2.2 0 2.2-3 4.4-3s2.2 3 4.4 3 2.2-3 4.4-3 2.2 3 4.4 3"/><path d="m8 7 2.6 2.6L16 4.2"/></svg></span>
   <h1 id="hT">EARN Deliverable Tracker<small id="hS">—</small></h1>
   <span class="pkgwrap"><span class="pkglab" id="pkgLab">—</span><span class="seg" id="pkgSeg"></span></span>
-  <button class="sos" type="button">NEED HELP</button>
+  <button class="sos" type="button"><b>সাহায্য চাই</b><i>NEED HELP</i></button>
   <button class="tag" id="bDemo" type="button">ডেমো</button>
   <button class="tag" id="bLang" type="button">English</button>
   <button class="tag" id="bOut" type="button" title="Sign out">↪ প্রস্থান</button>
@@ -476,7 +498,11 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
         <div class="f"><label for="co_em" id="l_coEM">—</label><input id="co_em" type="number" min="0" step="1"></div>
         <div class="f"><label for="co_by" id="l_coBy">—</label><input id="co_by" type="text"></div>
       </div>
-      <div class="foot2"><button class="btn pri" id="coSave" type="button" style="width:auto">—</button><span class="msg" id="coMsg"></span></div>
+      <div class="foot2"><button class="btn pri" id="coSave" type="button" style="width:auto">—</button><button class="btn" id="coFresh" type="button">—</button><span class="msg" id="coMsg"></span></div>
+    </div>
+    <div class="panel">
+      <h2 id="t_colH">—</h2><div class="sub" id="t_colS">—</div>
+      <div id="coList"></div>
     </div>
   </section>
 
@@ -502,7 +528,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
         <div class="f"><label for="vl_by" id="l_vlBy">—</label><input id="vl_by" type="text"></div>
         <div class="f wide"><label id="l_vlG">—</label><div class="gates" id="vlGates"></div></div>
       </div>
-      <div class="foot2"><button class="btn pri" id="vlSave" type="button" style="width:auto">—</button><span class="msg" id="vlMsg"></span></div>
+      <div class="foot2"><button class="btn pri" id="vlSave" type="button" style="width:auto">—</button><button class="btn" id="vlFresh" type="button">—</button><span class="msg" id="vlMsg"></span></div>
     </div>
     <div class="panel">
       <h2 id="t_vlistH">—</h2><div class="sub" id="t_vlistS">—</div>
@@ -514,7 +540,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
   <section class="view" id="v-sg" role="tabpanel" hidden>
     <div class="panel" id="sgOpen">
       <h2 id="t_opH">—</h2><div class="sub" id="t_opS">—</div>
-      <button class="sos big" type="button" style="margin-top:0">NEED HELP</button>
+      <button class="sos big" type="button" style="margin-top:0"><b>সাহায্য চাই</b><i>NEED HELP</i></button>
     </div>
     <div class="panel" id="poPanel">
       <h2 id="t_poH">—</h2><div class="sub" id="t_poS">—</div>
@@ -534,6 +560,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 
     <div class="panel entry" id="sgPanel">
       <h2 id="t_sgaH">—</h2><div class="sub" id="t_sgaS">—</div>
+      <div class="editing" id="sgFor" hidden></div>
       <div class="grid">
         <div class="f"><label for="sg_cat" id="l_sgCat">—</label><select id="sg_cat"></select></div>
         <div class="f"><label for="sg_sev" id="l_sgSev">—</label><select id="sg_sev"></select></div>
@@ -545,7 +572,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
         <div class="f"><label for="sg_foc" id="l_sgFoc">—</label><input id="sg_foc" type="text"></div>
         <div class="f wide"><label for="sg_note" id="l_sgNote">—</label><input id="sg_note" type="text"></div>
       </div>
-      <div class="foot2"><button class="btn pri" id="sgSave" type="button" style="width:auto">—</button><span class="msg" id="sgMsg"></span></div>
+      <div class="foot2"><button class="btn pri" id="sgSave" type="button" style="width:auto">—</button><button class="btn" id="sgFresh" type="button">—</button><span class="msg" id="sgMsg"></span></div>
     </div>
     <div class="panel" id="sgListP">
       <h2 id="t_sglH">—</h2><div class="sub" id="t_sglS">—</div>
@@ -553,7 +580,9 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
     </div>
     <div class="panel" id="qrPanel">
       <h2 id="t_qrH">—</h2><div class="sub" id="t_qrS">—</div>
-      <div class="qrtop"><div class="f" style="margin:0;max-width:130px"><label for="qrCode" id="l_qr">—</label><input id="qrCode" type="text" placeholder="S12" autocapitalize="characters"></div><span class="msg" id="qrMsg" role="status"></span></div>
+      <div class="qrtop"><div class="f" style="margin:0;max-width:130px"><label for="qrCode" id="l_qr">—</label><input id="qrCode" type="text" placeholder="S12" autocapitalize="characters"></div>
+        <div class="f" style="margin:0;max-width:260px"><label for="qrPhone" id="l_qrPhone">—</label><input id="qrPhone" type="tel" maxlength="25" placeholder="01XXXXXXXXX"></div>
+        <span class="msg" id="qrMsg" role="status"></span></div><div class="note" id="qrPhoneN" style="margin-top:7px"></div>
       <div class="ways">
         <section><h3 id="t_w1">—</h3><p id="t_w1s">—</p><div><button class="btn sosb" id="waBtn" type="button">—</button><button class="btn" id="cpBtn" type="button">—</button><button class="btn" id="opBtn" type="button">—</button></div></section>
         <section><h3 id="t_w2">—</h3><p id="t_w2s">—</p><div><button class="btn" id="cpBtn2" type="button">—</button><button class="btn" id="opBtn2" type="button">—</button></div></section>
@@ -618,7 +647,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
   <div id="hpSim" hidden></div>
   <div id="hpForm">
     <h1 id="hpH">—</h1><p class="lead" id="hpP">—</p>
-    <button class="hpsend" id="hpSend" type="button">NEED<br>HELP</button>
+    <button class="hpsend" id="hpSend" type="button"><b>সাহায্য<br>চাই</b><i>NEED HELP</i></button>
     <p class="hpcount" id="hpCount" role="status"></p>
     <button class="btn hpcancel" id="hpCancel" type="button" hidden>—</button>
     <p id="hpErr" role="alert"></p>
@@ -634,6 +663,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
     <div class="f"><label for="hpPhone" id="hpPhL">—</label><input id="hpPhone" type="tel" maxlength="25" autocomplete="off"><div class="note" id="hpPhN" style="margin-top:3px;font-size:13px"></div></div>
     <div class="f"><label for="hpV" id="hpVL">—</label><input id="hpV" type="text" maxlength="12" placeholder="S12" autocomplete="off" autocapitalize="characters"></div>
     <div class="f"><label for="hpMsg" id="hpMsgL">—</label><textarea id="hpMsg" rows="3" maxlength="300" autocomplete="off"></textarea></div>
+    <label class="chk"><input id="hpBehalf" type="checkbox"><span id="hpBehalfL">—</span></label>
     <button class="btn pri" id="hpAddB" type="button">—</button><div class="msg" id="hpAddMsg" role="status"></div>
   </div>
   <div class="hot"><p id="hpHot"></p><div>

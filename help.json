@@ -1,7 +1,7 @@
 {
   "id": "./help.html",
-  "name": "NEED HELP — WAVE Foundation",
-  "short_name": "NEED HELP",
+  "name": "সাহায্য চাই — WAVE Foundation",
+  "short_name": "সাহায্য চাই",
   "lang": "bn",
   "start_url": "./help.html",
   "scope": "./help.html",
